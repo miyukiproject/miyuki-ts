@@ -30,7 +30,7 @@ export const ConsoleInput = ({ inputRef, history, setHistory }: InputProps) => {
     ];
 
     try {
-      const result = evaluate(code, extra, command);
+      const result = evaluate(code, extra ?? "", command);
       const response: Entry = {
         type: "output",
         content: String(result),
@@ -84,7 +84,7 @@ export const ConsoleInput = ({ inputRef, history, setHistory }: InputProps) => {
 
   const handleKeyDown = (event: KeyboardEvent<HTMLInputElement>) => {
     const handler = KEY_TABLE[event.key];
-    if (Boolean(handler)) handler(event);
+    if (handler) handler(event);
   };
 
   return (

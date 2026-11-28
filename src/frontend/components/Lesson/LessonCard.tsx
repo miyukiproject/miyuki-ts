@@ -1,35 +1,35 @@
 import { Link } from "react-router-dom";
 import { ExercisesList } from "../../ExercisesList";
 import { Heading3 } from "../Title";
-import { useProgress } from "../../contexts/ProgressContext";
+import type { Lesson } from "../../../shared/content/types";
+import { paths } from "../../routing/paths";
 
-type LessonCard = {
-  lesson: any; //TODO tipar lesson:)
-  id: number;
-  chapterId: number;
+type LessonCardProps = {
+  lesson: Lesson;
+  lessonIndex: number;
+  chapterIndex: number;
 };
 
-export const LessonCard = ({ lesson, id, chapterId }: LessonCard) => {
-  const { bookProgress } = useProgress();
+export const LessonCard = ({
+  lesson,
+  lessonIndex,
+  chapterIndex,
+}: LessonCardProps) => (
+  <div className="mb-8">
+    <Heading3>
+      {lessonIndex + 1}.{" "}
+      <Link
+        to={paths.lesson(chapterIndex, lessonIndex)}
+        className="hover:underline"
+      >
+        {lesson.name}
+      </Link>
+    </Heading3>
 
-  return (
-    <div key={lesson.id} className="mb-8">
-      <Heading3>
-        {id}.{" "}
-        <Link
-          to={`/chapters/${chapterId}/lessons/${id}`}
-          className="hover:underline"
-        >
-          {lesson.name}
-        </Link>
-      </Heading3>
-
-      <ExercisesList
-        chapterId={chapterId}
-        lessonId={id}
-        exercises={lesson.exercises}
-        bookProgress={bookProgress}
-      />
-    </div>
-  );
-};
+    <ExercisesList
+      lesson={lesson}
+      chapterIndex={chapterIndex}
+      lessonIndex={lessonIndex}
+    />
+  </div>
+);

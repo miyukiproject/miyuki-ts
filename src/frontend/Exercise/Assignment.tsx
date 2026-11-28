@@ -1,5 +1,5 @@
 import { useTranslation } from "react-i18next";
-import { Exercise } from "../model/guide";
+import type { Exercise } from "../../shared/content/types";
 import { LightbulbIcon } from "../icons/Icons";
 import HintBox from "./HintBox";
 import { layout } from "./utils";
@@ -13,9 +13,8 @@ type AssignmentProps = {
 
 const Assignment = ({ exercise, showHint, setShowHint }: AssignmentProps) =>{
   const { t } = useTranslation();
-  const exerciseLayout = ((exercise as any).layout || "input_right") as keyof typeof layout.text;
   return (
-    <div className={`exercise-assignment ${layout.text[exerciseLayout]}`}>
+    <div className={`exercise-assignment ${layout.text[exercise.layout]}`}>
       <Description className="mb-4 text-justify">
         {exercise.description}
       </Description>
@@ -28,7 +27,7 @@ const Assignment = ({ exercise, showHint, setShowHint }: AssignmentProps) =>{
         </button>
       )}
 
-      {showHint && <HintBox hint={exercise.hint} />}
+      {showHint && exercise.hint && <HintBox hint={exercise.hint} />}
     </div>
   );
 }

@@ -1,78 +1,42 @@
-import { Link, useParams } from "react-router-dom";
+import { Link } from "react-router-dom";
 import { ProgressStatus } from "./ProgressStatus";
 import { usePlayground } from "./hooks/usePlayground";
-import { resultStatus } from "./hooks/useYukigo";
+import { useProgress } from "./hooks/useProgress";
+import { useChapter, useExercise, useLesson } from "./routing/scopeContext";
+import { paths } from "./routing/paths";
 
-interface ProgressItemProps {
-  chapterId: string;
-  lessonId: string;
-  routeExerciseId: number;
-  status: ProgressStatus;
-  active?: boolean;
-}
-
-const ProgressItem: React.FC<ProgressItemProps> = ({
-  status,
-  active,
-  chapterId,
-  lessonId,
-  routeExerciseId,
-}) => {
-  const styles: Record<ProgressStatus, string> = {
-    passed: "bg-progress-passed",
-    warning: "bg-progress-warning",
-    pending: "bg-progress-pending",
-    failed: "bg-progress-failed",
-    error: "bg-progress-error",
-    processing: "bg-progress-processing animate-pulse",
-  };
-
-  return (
-    <Link
-      to={`/chapters/${chapterId}/lessons/${lessonId}/exercises/${routeExerciseId}`}
-      className={`progress-bar-step ${styles[status]} ${
-        active ? "active" : ""
-      }`}
-    />
-  );
+const styles: Record<ProgressStatus, string> = {
+  passed: "bg-progress-passed",
+  warning: "bg-progress-warning",
+  pending: "bg-progress-pending",
+  failed: "bg-progress-failed",
+  error: "bg-progress-error",
+  processing: "bg-progress-processing animate-pulse",
 };
 
-export const ProgressBar: React.FC<{ items: ProgressItemProps[] }> = ({
-  items,
-}) => {
-  const { exerciseId } = useParams();
-  const { results, processing } = usePlayground();
-  const progress = [...items];
-  const currentIndex = Number(exerciseId) - 1;
-  const currentItem = progress[currentIndex];
-
-  if (currentItem) {
-    const currentProgressStatus = results.error
-      ? "error"
-      : processing
-        ? "processing"
-        : results.tests
-          ? resultStatus(results.tests) === "passed"
-            ? !results.expectations ||
-              results.expectations.length === 0 ||
-              results.expectations.every((result) => result.passed)
-              ? "passed"
-              : "warning"
-            : resultStatus(results.tests)
-          : currentItem.status;
-
-    progress[currentIndex] = {
-      ...currentItem,
-      status: currentProgressStatus,
-      active: true,
-    };
-  }
+export const ProgressBar = () => {
+  const { chapterIndex } = useChapter();
+  const { lesson, lessonIndex } = useLesson();
+  const { exerciseIndex } = useExercise();
+  const { getExerciseStatus } = useProgress();
+  const { status: currentStatus } = usePlayground();
 
   return (
     <div className="flex gap-0.5 mb-6">
-      {progress.map((item, i) => (
-        <ProgressItem key={i} {...item} />
-      ))}
+      {lesson.exercises.map((_, index) => {
+        const isCurrent = index === exerciseIndex;
+        const status =
+          (isCurrent ? currentStatus : null) ??
+          getExerciseStatus(chapterIndex, lessonIndex, index);
+
+        return (
+          <Link
+            key={index}
+            to={paths.exercise(chapterIndex, lessonIndex, index)}
+            className={`progress-bar-step ${styles[status]} ${isCurrent ? "active" : ""}`}
+          />
+        );
+      })}
     </div>
   );
 };
