@@ -1,0 +1,261 @@
+{
+  "name": "Listas",
+  "description": "María Tuiter, [CEO](https://es.wikipedia.org/wiki/Director_ejecutivo) de una importante empresa que lleva su nombre, nos hizo un encargo muy especial: tenemos que desarrollar un programa que procese pequeños mensajes de texto, llamados `tuit`s. \n\nA un `tuit`  lo vamos a _modelar_ mediante un par `(usuarioQueLoEscribio, textoDelTuit)`. Por ejemplo: \n\n```haskell\nム (\"@homero\", \"a la grande le puse cuca\")\n-- los nombres de usuario llevan una\n-- arroba delante.... porque sí\n```\n\n¡Pero no tan rápido! Tuiter no tiene un solo mensajito... ¡maneja cientos, miles, millones de `tuit`!\n\n¿Cómo hacemos para representar esto en el paradigma funcional?\n\n_la respuesta, a continuación..._",
+  "authors": "Franco Leonardo Bulgarelli",
+  "corollary": ":clap::clap::clap:\n\nSi llegaste hasta acá eso significa que incluso resolviste el último punto, `csv`, el cual no era nada fácil. \n\nDe listas, por ahora, no hay mucho más que saber. Hay muchas más funciones, pero las iremos descubriendo sobre la marcha. \n\n¡Hora de practicar!",
+  "expectations": [],
+  "exercises": [
+    {
+      "name": "¿Cuántos hay?",
+      "type": "playground",
+      "description": "Lo primero que María Tuiter quiere saber es cuántos `tuit`s tiene. Con lo que sabemos, ¿cómo podríamos resolver esto?\n\nPor ejemplo, ¿con una función que me diga cuántos parámetros toma? Esto podría verse así, ¿no?\n\n```haskell\ncuantosHay unTuit = 1\ncuantosHay (unTuit, otro) = 2\ncuantosHay (unTuit, otro, otroMas) = 3\n-- etc\n```\n\n**¡¡No!!** :rage:\n\nPrimero, es muy tedioso de escribir (un caso por cantidad, imaginate cuando tengas un millón) pero además, y más importante, **no tipa**.\n\nRecordá que un valor simple, una tupla de dos elementos, otra de tres, etc, tienen cada uno tipos diferentes. Ergo, no se puede encontrar un tipo para el primer parámetro. Todo mal. \n\n> ¿No estás convencido? Probá este programa en el intérprete, que ya cargamos para vos e interpretá los resultados.  \n \n",
+      "test": "",
+      "default_content": "",
+      "layout": "input_right",
+      "extra": "cuantosHay unTuit = 1\ncuantosHay (unTuit, otro) = 2\ncuantosHay (unTuit, otro, otroMas) = 3",
+      "extra_visible": false,
+      "expectations": []
+    },
+    {
+      "name": "Muchos elementos",
+      "type": "playground",
+      "description": "Para este tipo de problemas en que necesitamos tratar muchos elementos, en cantidades arbitrarias (es decir, que funcione por igual para cero, 10 o un millón de elementos), contamos con un nuevo tipo de dato: las listas:\n\n```haskell\nム [1, 2, 4, 5, 6, 8, 10, 100, 20000]\nム [\"die\", \"bart\", \"die\"]\nム [True, True]\nム [(\"@skinnerOk\", \"Es una aurora boreal\"), (\"@archuN\", \"puedo verla??\"), (\"@skinnerOk\", \"no\")]\nム []\n\n```\n\nComo ves, las listas pueden tener \n\n  * cualquier tipo de elementos (incluso tuplas, listas y funciones)\n  * cualquier cantidad de elementos (incluso 0 o 1). \n  * elementos repetidos.\n\nPeeeeero, a diferencia de la tuplas, **tienen que ser todos sus elementos del mismo tipo**. \n\nAh, y ya vienen con una función `length` que calcula su longitud. Así que el primer requerimiento de María lo resolvemos fácil: usamos la función `length` y ya. \n\n> Veamos si queda claro: proba usar la función length con las listas que te acabamos de mostrar. \n",
+      "test": "",
+      "default_content": "",
+      "layout": "input_bottom",
+      "extra_visible": false,
+      "expectations": []
+    },
+    {
+      "name": "Listas de caracteres",
+      "type": "playground",
+      "description": "Ah, ¿pero la función `length` no la conocíamos ya? ¿No era para strings? ¿Te mentimos? \n\nSí, un poco.\n\nEn realidad, en Haskell los strings son listas de caracteres (`Char`s). Y `length` funciona para cualquier lista; su tipo es: \n\n```haskell\nlength :: [a] -> Int\n```\n\nQue los strings sean listas es muy útil, dado que nos permitirá usar muchas de las funciones de listas que veremos, pasándole strings. \n\n> ¿Qué pasa en el intérprete si escribís?\n>\n> * `ム \"hola\"`\n> * `ム ['a', 'b', 'c']`\n> \n> Probalo\n\n",
+      "test": "",
+      "default_content": "",
+      "layout": "input_right",
+      "hint": "Si te quedaste pensando en la `a` en el tipo, esperanos un poco. Ya vamos a eso.",
+      "extra_visible": false,
+      "expectations": []
+    },
+    {
+      "name": "algunosTuits",
+      "type": "problem",
+      "description": "María es una CEO muy ocupada, así que no puede leer todos los tuits que le llegan. \n\n> Desarrollar la función `algunosTuits` que, dada una lista de tuits, nos devuelva sólo los primeros 3. \n>\n> Si te animás, intentá explicitar el tipo de la función en base a lo que vimos. \n\n_y no te olvides de que existe la ayuda :wink: ..._",
+      "test": "describe \"algunosTuits\"  $ do \n    it \"algunosTuits [(\\\"@homero\\\", \\\"hmm1\\\"),\\\n                   \\ (\\\"@homero\\\", \\\"hmm2\\\"),\\ \n                   \\ (\\\"@homero\\\", \\\"hmm3\\\"),\\ \n                   \\ (\\\"@homero\\\", \\\"hmm4\\\"),\\ \n                   \\ (\\\"@homero\\\", \\\"hmm5\\\")]\\\n                   \\ == \\\n                   \\ [(\\\"@homero\\\", \\\"hmm1\\\"), \\\n                   \\ (\\\"@homero\\\", \\\"hmm2\\\"),\\ \n                   \\ (\\\"@homero\\\", \\\"hmm3\\\")]\" $ do\n        algunosTuits [(\"@homero\", \"hmm1\"), \n                     (\"@homero\", \"hmm2\"), \n                     (\"@homero\", \"hmm3\"), \n                     (\"@homero\", \"hmm4\"), \n                     (\"@homero\", \"hmm5\")] `shouldBe` [(\"@homero\", \"hmm1\"),  (\"@homero\", \"hmm2\"),  (\"@homero\", \"hmm3\")]\n    \n    it \"algunosTuits [] == []\" $ do              \n        algunosTuits [] `shouldBe` []\n  \n  ",
+      "default_content": "",
+      "layout": "input_right",
+      "hint": "En Haskell hay dos funciones muy parecidas que sirven para \"recortar\" listas:\n\n  * `take`: toma una cantidad N y una lista, y devuelve los primeros N elementos de la lista\n  * `drop`: toma una cantidad N y una lista, y \"descarta\" los primeros N elementos de la lista\n\nComo cosas importantes a tener en cuenta:\n\n  * ¡Ninguna de las funciones modifica la lista original! Sólo devuelve nuevas listas. De hecho, **en funcional, NADA modifica NADA, NUNCA**. \n  * Si las listas son mas cortas que N, no se rompen. Probá lo que pasa en el interprete. ",
+      "extra_visible": false,
+      "expectations": [
+        {
+          "binding": "algunosTuits",
+          "inspection": "HasBinding"
+        }
+      ]
+    },
+    {
+      "name": "FAQ",
+      "type": "playground",
+      "description": "Cuando trabajamos con listas, hay dos dudas frecuentes: \n\n  * ¿Cómo las pasamos por parámetro?\n  * ¿Cómo las tipamos?\n\nLa respuesta a ambas es: ¡como siempre!\n\nLas listas son valores, y por tanto se pasan sin más preambulos, como los numeros, booleanos, funciones, etc:\n\n```haskell\nlistaMasCorta unaLista = drop 5 unaLista\n```\n\no aún mejor, aprovechando aplicación parcial: \n\n```haskell\nlistaMasCorta = drop 5\n```\n\n¿Y cómo se tipan? Usando el tipo del elemento, \"envuelto\" en corchetes: \n\n```haskell\nelPrimeroEsPar :: Num a => [a] -> Bool\nelPrimeroEsPar x = even (head x) \n```\n\n¡No hay más misterio! Haskell se da cuenta de que es una lista por el proceso normal de inferencia que ya viene haciendo. \n\n> ¡Ups! Recién usamos la función `head` y no dijimos qué hace. ¡Descubrilo en el intérprete!",
+      "test": "",
+      "default_content": "",
+      "layout": "input_bottom",
+      "extra_visible": false,
+      "expectations": []
+    },
+    {
+      "name": "Mapeando ando",
+      "type": "playground",
+      "description": "Existe una función llamada `map`, de orden superior. `map` recibe una función y una lista, y devuelve una lista nueva:  el resultado de aplicar la función a cada elemento de la lista original. \n\nEs una función muuuuy útil. Por eso, antes de seguir, te vamos a pedir que pruebes las siguientes cosas: \n\n* `map (+1) [2, 3, 4]`\n* `map length [\"hola\", \"mundo\"]`\n* `map not [True, False, False]`\n* `map not []`\n* `map length []`\n",
+      "test": "",
+      "default_content": "",
+      "layout": "input_right",
+      "extra_visible": false,
+      "expectations": []
+    },
+    {
+      "name": "El tipo de map",
+      "type": "problem",
+      "description": "En base a lo que viste antes, ¿cuál es el tipo de la función map?\n\n¡Explicitalo!\n\n> Dado que Haskell ya viene con la función `map`, y ya fue explicitado, hicimos una copia de la función map que se llama `nuestroMap`\n>\n> Así que tu tarea es explicitar el tipo de la función `nuestroMap`, que es el mismo que el de `map`. ",
+      "test": "describe \"nuestroMap tipa\" $ do \n    it \"nuestroMap (+1) [1, 2,3] == [2, 3, 4]\" $ do\n        nuestroMap (+1) [1, 2,3] `shouldBe` [2, 3, 4]\n    \n    it \"nuestroMap not [True, False] == [False, True]\" $ do\n        nuestroMap not [True, False] `shouldBe` [False, True]",
+      "default_content": "",
+      "layout": "input_right",
+      "extra": "nuestroMap = map",
+      "extra_visible": false,
+      "expectations": [
+        {
+          "binding": "nuestroMap",
+          "inspection": "HasTypeSignature"
+        },
+        {
+          "binding": "nuestroMap",
+          "inspection": "Not:HasBinding"
+        }
+      ]
+    },
+    {
+      "name": "Textos",
+      "type": "problem",
+      "description": "¡Nuevo requerimiento!\n\nDada una lista de `tuit`s, queremos conocer ahora sólo los textos de los mismos. Por ejemplo:\n\n```haskell\nム textos [(\"@elBarto\", \"yo no fui\"), (\"@krusty\", \"yo tampoco\")]\n[\"yo no fui\", \"yo tampoco\"]\n```\n\n> Desarrollar la función `textos` y explicitar su tipo.",
+      "test": "it \"textos [(\\\"@elBarto\\\", \\\"yo no fui\\\"), (\\\"@krusty\\\", \\\"yo tampoco\\\")] == [\\\"yo no fui\\\", \\\"yo tampoco\\\"]\" $ do \n   textos [(\"@elBarto\", \"yo no fui\"), (\"@krusty\", \"yo tampoco\")] `shouldBe` [\"yo no fui\", \"yo tampoco\"]\n\nit \"textos [(\\\"@elBarto\\\", \\\"yo no fui\\\")] == [\\\"yo no fui\\\"]\" $ do \n   textos [(\"@elBarto\", \"yo no fui\")] `shouldBe` [\"yo no fui\"]\n",
+      "default_content": "",
+      "layout": "input_right",
+      "hint": "Acordate de `map` y `fst`y `snd` :sweat_smile:",
+      "extra_visible": false,
+      "expectations": [
+        {
+          "binding": "textos",
+          "inspection": "HasBinding"
+        },
+        {
+          "binding": "textos",
+          "inspection": "Not:HasGuards"
+        },
+        {
+          "binding": "textos",
+          "inspection": "HasTypeSignature"
+        }
+      ]
+    },
+    {
+      "name": "Recortar tuits",
+      "type": "problem",
+      "description": "Los tuits deben tener un contenido de, como máximo, 15 caracteres (teníamos poco espacio de almacenamiento, ¿viste?). \n\n> Definí una función `recortar`, que tome una lista de `tuit`s y trunque a sus contenidos a dicha longitud. Explicitá su tipo. \n> \n> La función debe devolver una lista de `tuit`s",
+      "test": "describe \"recortar\" $ do \n    it \"recortar [] == []\" $ do \n        recortar [] `shouldBe` []\n    \n    it \"recortar [(\\\"@lorem\\\", \\\"Lorem ipsum dolor sit amet, consectetur adipiscing elit\\\")] == [(\\\"@lorem\\\", \\\"Lorem ipsum dol\\\")]\" $ do \n        recortar [(\"@lorem\", \"Lorem ipsum dolor sit amet, consectetur adipiscing elit\")] `shouldBe` [(\"@lorem\", \"Lorem ipsum dol\")]",
+      "default_content": "",
+      "layout": "input_right",
+      "hint": "Acá te va a convenir definir una función auxiliar para recortar un sólo tuit. Capaz te convenga utilizar pattern matching para descomponerlo. ",
+      "corollary": "¡Bien hecho!\n\nY recordá: **no estamos modificando** al `tuit` ni a la lista, estamos creando tuits y listas nuevas. \n",
+      "extra_visible": false,
+      "expectations": [
+        {
+          "binding": "recortar",
+          "inspection": "HasBinding"
+        },
+        {
+          "binding": "recortar",
+          "inspection": "HasTypeSignature"
+        }
+      ]
+    },
+    {
+      "name": "Tuit corto",
+      "type": "problem",
+      "description": "Definí una función `tuitCorto` que nos dice si el texto de un tuit es corto. Esto ocurre cuando tiene menos de 10 caracteres. \n\nUsá composición.",
+      "test": "it \"tuitCorto (\\\"@sheldon\\\", \\\"bazzinga\\\") == True\" $ do \n   tuitCorto (\"@sheldon\", \"bazzinga\") `shouldBe` True\n\nit \"tuitCorto (\\\"@penny\\\", \\\"Soft kitty,Warm kitty,Little ball of fur\\\") == False\" $ do \n   tuitCorto (\"@penny\", \"Soft kitty,Warm kitty,Little ball of fur\") `shouldBe` False\n   ",
+      "default_content": "",
+      "layout": "input_right",
+      "extra_visible": false,
+      "expectations": [
+        {
+          "binding": "tuitCorto",
+          "inspection": "Not:HasGuards"
+        },
+        {
+          "binding": "tuitCorto",
+          "inspection": "HasBinding"
+        },
+        {
+          "binding": "tuitCorto",
+          "inspection": "HasComposition"
+        }
+      ]
+    },
+    {
+      "name": "cantidadTuitsCortos",
+      "type": "problem",
+      "description": "Ahora María quiere saber la cantidad de tuits cortos. \n\nPor suerte, contamos en Haskell con una función `filter` que devuelve los elementos de una lista que cumplen una condición.\n\n```haskell\nム filter even [1, 2, 3,4, 2]\n[2, 4, 2]\nム filter not [True, False, True]\n[False]\nム filter (==\"kenny\") [\"stan\", \"randy\", \"eric\"]\n[]\n```\n\n> Sabiendo esto, definí la función `cantidadTuitsCortos` y explicitá su tipo. Usá composición. \n>\n> Asumí que la función `tuitCorto` ya está definida. \n",
+      "test": "it \"cantidadTuitsCortos [] == 0\" $ do \n    cantidadTuitsCortos [] `shouldBe` 0\n    \nit \"cantidadTuitsCortos [(\\\"@homero\\\", \\\"cerveeeza\\\"), (\\\"@homero\\\", \\\"cerveeeeeeeeeeeeeeeeeeeeeeeza\\\")] == 1\" $ do \n   cantidadTuitsCortos [(\"@homero\", \"cerveeeza\"), (\"@homero\", \"cerveeeeeeeeeeeeeeeeeeeeeeeza\")] `shouldBe` 1",
+      "default_content": "",
+      "layout": "input_right",
+      "extra": "tuitCorto = (<10).length.snd",
+      "extra_visible": false,
+      "expectations": [
+        {
+          "binding": "cantidadTuitsCortos",
+          "inspection": "HasBinding"
+        },
+        {
+          "binding": "cantidadTuitsCortos",
+          "inspection": "HasUsage:tuitCorto"
+        },
+        {
+          "binding": "cantidadTuitsCortos",
+          "inspection": "HasComposition"
+        },
+        {
+          "binding": "cantidadTuitsCortos",
+          "inspection": "HasTypeSignature"
+        }
+      ]
+    },
+    {
+      "name": "El tipo de filter",
+      "type": "problem",
+      "description": "En base a lo que viste antes, ¿cuál es el tipo de la función `filter`?\n\n¡Explicitalo!\n\n> Dado que Haskell ya viene con la función `filter`, y ya fue explicitado, hicimos una copia de la función `filter` que se llama `nuestroFilter`\n>\n> Así que tu tarea es explicitar el tipo de la función `nuestroFilter`, que es el mismo que el de `filter`. ",
+      "test": "it \"nuestroFilter tipa\" $ do \n   nuestroFilter not [True, False] `shouldBe` [False]\n   nuestroFilter (<4) [3] `shouldBe` [3]\n   \n--it \"nuestroFilter (+1) [3] NO tipa\" $ do \n--   Exception.evaluate (nuestroFilter (+1) [3]) `shouldReturn` anyErrorCall\n   ",
+      "default_content": "",
+      "layout": "input_right",
+      "extra": "nuestroFilter = filter",
+      "corollary": "Comparemos `filter` y `map`:\n\n  * `filter` devuelve siempre una lista del mismo tipo que la original, pero pueden tener menos elementos\n  * `map` puede devolver una lista de tipo diferente a la orignal, pero siempre tiene la misma cantidad de elementos",
+      "extra_visible": false,
+      "expectations": [
+        {
+          "binding": "nuestroFilter",
+          "inspection": "HasTypeSignature"
+        },
+        {
+          "binding": "nustroFilter",
+          "inspection": "Not:HasBinding"
+        }
+      ]
+    },
+    {
+      "name": "Resumir",
+      "type": "problem",
+      "description": "Definí la función `resumir`, que dado un conjunto de tuits, los recorte, se quede con sus textos, y los junte todos en un sólo string separado por comas. \n\nAsumí que contás con las siguientes funciones: \n\n  * `csv`: toma una lista de strings y los combina, separandolos por comas\n  * `textos`: la función que definimos antes\n  * `recortar`: la otra función que definimos antes\n",
+      "test": "it \"resumir [(\\\"@tom\\\", \\\"hola\\\")] == \\\"hola\\\"\" $ do \n    resumir [(\"@tom\", \"hola\")] `shouldBe` \"hola\"\n\nit \"resumir [(\\\"@tom\\\", \\\"hola\\\"), (\\\"@tom\\\", \\\"hola\\\")] == \\\"hola,hola\\\"\" $ do \n    resumir [(\"@tom\", \"hola\"),(\"@tom\", \"hola\")] `shouldBe` \"hola,hola\"\n    ",
+      "default_content": "",
+      "layout": "input_right",
+      "extra": "csv = foldl1 (\\e a -> e ++ \",\" ++ a)\n\ntextos :: [(String, String)] -> [String]\ntextos = map snd\n\nrecortar :: [(String, String)] -> [(String, String)]\nrecortar  = map recortarUno\n\nrecortarUno (n, t) = (n, take 15 t)",
+      "extra_visible": false,
+      "expectations": [
+        {
+          "binding": "resumir",
+          "inspection": "HasBinding"
+        },
+        {
+          "binding": "resumir",
+          "inspection": "HasComposition"
+        },
+        {
+          "binding": "resumir",
+          "inspection": "HasUsage:recortar"
+        },
+        {
+          "binding": "resumir",
+          "inspection": "HasUsage:textos"
+        }
+      ]
+    },
+    {
+      "name": "Creá tu propio csv",
+      "type": "problem",
+      "description": "¿Te acordás que en el ejercicio anterior `csv` ya venía definido? Ahora te toca hacerlo a vos.\n\nEn Haskell contamos con la función `intercalate`. Pero, ¿Para qué contarte qué hace si podemos mostrártelo?\n\n```haskell\nム intercalate \" \" [\"hola\", \"don\", \"pepito\"]\n\"hola don pepito\"\n\nム intercalate \", despacio, tambien \" [\"podes ser el sol\",\"podes ser la luna\"]\n\"podes ser el sol, despacio, tambien podes ser la luna\"\n```\n\n> Escribí la función `csv` que usamos en el punto anterior, utilizando `intercalate`. ",
+      "test": "it \"csv [\\\"hola\\\", \\\"mundo\\\"] == \\\"hola,mundo\\\"\" $ do \n    csv [\"hola\", \"mundo\"] `shouldBe` \"hola,mundo\"\n\nit \"csv [\\\"hola\\\", \\\"hola\\\", \\\"mundo\\\"] == \\\"hola,hola,mundo\\\"\" $ do \n    csv [\"hola\", \"hola\", \"mundo\"] `shouldBe` \"hola,hola,mundo\"\n\n\nit \"csv [\\\"hola\\\"] == \\\"hola\\\"\" $ do \n    csv [\"hola\"] `shouldBe` \"hola\"\n",
+      "default_content": "",
+      "layout": "input_right",
+      "extra_visible": false,
+      "expectations": [
+        {
+          "binding": "csv",
+          "inspection": "HasBinding"
+        },
+        {
+          "binding": "*",
+          "inspection": "Except:HasRedundantParameter"
+        }
+      ]
+    }
+  ]
+}

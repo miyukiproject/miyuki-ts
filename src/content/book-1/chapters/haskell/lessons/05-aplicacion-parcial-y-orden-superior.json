@@ -1,0 +1,283 @@
+{
+  "name": "Aplicación Parcial y Orden Superior",
+  "description": "Hola ¡tanto tiempo!\n\nEn lecciones anteriores ya  varias veces que las funciones son valores. Pero, eso, ¿a vos para que te sirve?\n\nSinceramente, para muchísimas cosas: vas a poder escribir menos código, hacer cosas más genericas, repetir ménos lógica, trabajar menos, ser más feliz, rejuvencer 5 años....\n\nBueno, quizás lo de rejuvencer no, pero te aseguramos que todo lo anterior es verdad. ¿No nos crees? Seguínos entonces :wink:",
+  "authors": "Catedra de Paradigmas de Programacion",
+  "corollary": "¿Verdad que la aplicación parcial y el orden superior no son cosas tan dificiles, pero sí muy poderosas?\n\nY todo gracias a que en el paradigma funcional, las funciones son valores. Y en Haskel, en particular, vienen currificadas.\n\nPor eso vamos a usar muchísimo a estas herramientas. Y el primer lugar donde lo haremos, será.. adiviná.... ¡en la siguiente lección de práctica!",
+  "expectations": [],
+  "exercises": [
+    {
+      "name": "Aplicación",
+      "type": "playground",
+      "description": "Primero, repaso: ¿qué significa aplicar una función? Simple: pasarle parámetros.  Por ejemplo, acá estamos aplicando la función length, que toma un parámetro y devuelve un número:\n\n```haskell\nム length \"hola\"\n4\n```\n\nY acá la función `max`, que toma dos números y nos devuelve el mayor:\n\n```haskell\nム max 9 6\n9\n```\n\n_(Probalas en el intérprete)_\n\nY acá estamos usando las funciones anteriores sin aplicarlas: \n\n```haskell\nム length\n<function>\nム max\n<function>\n```\n\nEn ambos casos, lo que devuelve cada una de esas expresiones es la función original. Acá vemos algo interesante: como las funciones son valores, una función, o (como en este caso) una expresión en el intérprete puede arrojar otra función como resultado. \n\n_(Probalo en el intérprete)_\n\nCuando hayas probado estas expresiones, seguinos. \n",
+      "test": "",
+      "default_content": "",
+      "layout": "input_right",
+      "extra_visible": false,
+      "expectations": []
+    },
+    {
+      "name": "Aplicación... ¿incompleta?",
+      "type": "playground",
+      "description": "Pero _aquí viene lo bueno, jóvenes_: ¿qué pasa si a una función la aplico, pero le paso menos argumentos que la función original? ¿Fallará?\n\n> No le vamos a quitar la emoción, ¡probalo vos mismo en la consola! \n>\n> Descubrí que sucede al escribir las siguientes expresiones:\n>\n> ```haskell\n> ム max 6\n> ム (1 +)\n> ム (True &&)\n> ```",
+      "test": "",
+      "default_content": "",
+      "layout": "input_right",
+      "extra_visible": false,
+      "expectations": []
+    },
+    {
+      "name": "Aplicación Parcial , Parte 1",
+      "type": "playground",
+      "description": "Si nos seguiste, las expresiones anteriores, cuando las evaluamos en la consola, no fallan. Por el contrario, todas devuelven `<function>`\n\n```haskell\n> ム max 6\n<function>\n```\n\nEs decir, cuando aplico una función con menos argumentos de la que esta espera, **devuelve otra función** :scream:\n\n¿Y qué hace esta función? Descubrilo\n\n> Ya cargamos por vos en la consola las siguientes definiciones:\n>\n> ```haskell\n> siguiente = (1 +)\n> minimo6 = max 6\n> triple = (3 *) \n> ```\n>\n> Ahora probá usarlas, a ver si descubrís qué hacen (los nombres nos dan una pista :wink:). ",
+      "test": "",
+      "default_content": "",
+      "layout": "input_right",
+      "extra": "siguiente = (1 +)\nminimo6 = max 6\ntriple = (3 *)",
+      "extra_visible": false,
+      "expectations": []
+    },
+    {
+      "name": "Aplicación Parcial, Parte 2",
+      "type": "problem",
+      "description": "Si jugaste lo suficiente en el ejercicio anterior, habrás descubierto que las funciones que teníamos cargadas en la consola simplemente estaban esperando los argumentos que no le pasaste antes. \n\nPor ejemplo, `siguiente` es una función que espera el otro número faltante, y cuando la apliques, le hará: `1 + faltante`.\n\nY esto señoras y señores, es lo que conocemos como **aplicación parcial**: aplicar a una función con menos argumentos de los \"normales\", para obtener otra que reciba los faltantes. \n\n¿Y que podés hacer con esa función que devolvió? Lo que quieras. Por ejemplo, en lugar de escribir: \n\n```haskell\ndobleDelSiguiente = doble.siguiente\nsiguiente x = x + 1 \ndoble x = x * 2\n```\n\nPodrías escribir:\n\n```haskell\ndobleDelSiguiente = doble.siguiente\nsiguiente = (+1)\ndoble x = x * 2\n```\n\nO incluso, aún mas corto: \n\n```haskell\ndobleDelSiguiente = doble.(+1)\ndoble x = x * 2\n```\n\n> Ahora te toca a vos: copiá y modificá el código anterior y hacé lo mismo con la función doble. El objetivo es poder definir `dobleDelSiguiente` usando el `.` sin recurrir a una función auxiliar.\n\n",
+      "test": "it \"dobleDelSiguiente 3 == 8\" $ do \n  dobleDelSiguiente 3 `shouldBe` 8\n \nit \"dobleDelSiguiente 1 == 4\" $ do \n  dobleDelSiguiente 1 `shouldBe` 4\n  \nit \"dobleDelSiguiente 10 == 22\" $ do \n  dobleDelSiguiente 10 `shouldBe` 22",
+      "default_content": "",
+      "layout": "input_bottom",
+      "hint": "Como habrás visto, para hacer el siguiente no hicimos  `(1+)` sino `(+1)`. Esto es porque de ahora en adelante las funciones que veamos aplicadas parcialmente, tendrán notación prefija (recordá que esto significa que el nombre de la función va delante de sus argumentos).",
+      "corollary": "¡Bien hecho!\n\nCombinando aplicación parcial y composición podemos lograr escribir código que habla poco pero hace mucho.",
+      "extra_visible": false,
+      "expectations": [
+        {
+          "binding": "doble",
+          "inspection": "Not:HasBinding"
+        },
+        {
+          "binding": "dobleDelSiguiente",
+          "inspection": "HasBinding"
+        },
+        {
+          "binding": "dobleDelSiguiente",
+          "inspection": "HasComposition"
+        }
+      ]
+    },
+    {
+      "name": "Un saludo superior, Parte 1",
+      "type": "problem",
+      "description": "Nos fuimos para arriba. Tras largos años programando en Haskell... escena perdida....ahora tenemos nuestra gran y hermosa empresa. \n\nY todos los días recibimos muchas visitas de gente importante que quiere conocernos. \n\nComo queremos ser corteses, cuando la visita llega, queremos saludarla con un mensaje de bienvenida, por ejemplo:\n\n`\"Hola Barney Gomez\"`\n\nAsí que queremos codificar una función en Haskell que haga esto. \n\n> Escribí la función `saludar` que tome un nombre y devuelva el saludo. Por ejemplo `saludar \"Barney Gomez\"`",
+      "test": "describe \"saludo superior\" $ do\n  it \"saludar \\\"Barney Gomez\\\"\"$ do \n     saludar \"Barney Gomez\" `shouldBe`  \"Hola Barney Gomez\"\n     \n  it \"saludar \\\"Agus\\\"\"$ do \n     saludar \"Agus\" `shouldBe`  \"Hola Agus\"\n     \n",
+      "default_content": "",
+      "layout": "input_right",
+      "extra_visible": false,
+      "expectations": [
+        {
+          "binding": "saludar",
+          "inspection": "HasBinding"
+        },
+        {
+          "binding": "*",
+          "inspection": "Except:HasRedundantParameter"
+        }
+      ]
+    },
+    {
+      "name": "Un saludo superior, parte 2",
+      "type": "problem",
+      "description": "Felicitaciones, pero ahora nos topamos con que alguna gente quiere le antepongan a su nombre un \"Dra\", \"Sr\" \"Lic\", etc. Asi que necesitamos una nueva versión de saludo.\n\n> Reescribir `saludar` de forma que ahora reciba también un prefijo. \nPor ejemplo   `saludar \"Prof.\" \"Edna Krabappel\"` \ndeberia retornar `\"Hola Prof. Edna Krabappel\"` ",
+      "test": "describe \"saludo superior\" $ do\n  it \"saludar \\\"Sr\\\" \\\"Barney Gomez\\\"\"$ do \n     saludar \"Sr\" \"Barney Gomez\" `shouldBe` \"Hola Sr Barney Gomez\"\n     \n  it \"saludar \\\"Ing\\\" \\\"Agus\\\"\"$ do \n     saludar \"Ing\" \"Agus\" `shouldBe` \"Hola Ing Agus\"\n     \n",
+      "default_content": "saludar nombre = \"Hola \" ++ nombre",
+      "layout": "input_right",
+      "hint": "No te olvides el espacio intermedio...",
+      "extra_visible": false,
+      "expectations": [
+        {
+          "binding": "saludar",
+          "inspection": "HasBinding"
+        },
+        {
+          "binding": "*",
+          "inspection": "Except:HasTooShortIdentifiers"
+        },
+        {
+          "binding": "*",
+          "inspection": "Except:HasRedundantParameter"
+        }
+      ]
+    },
+    {
+      "name": "Un saludo superior, Parte 3",
+      "type": "problem",
+      "description": "Nos dimos cuenta de un pequeño problema: cuando alguien no quiere llevar un título, el nombre queda mal, con un espacio de más: \n\n```haskell\nム saludar \"\" \"Cletus\"\n\"Hola  Cletus\"\n```\n\nBuuu :sob:\n\nNo sólo eso, sino que hay gente que quiere un sufijo, en lugar de un prefijo. Por ejemplo \"Rey de los Minisupers\". \n\n> No sabemos como vamos a hacer esto, pero por lo menos podemos escribir cuatro funciones que nos van a ayudar a dirigirnos a las personas: \n>\n> * `sinTitulo`: toma un nombre y lo devuelve tal cual vino. \n> * `sr`: toma un nombre y le agrega adelante \"Sr.\"\n> * `sra`: toma un nombre y le agrega adelante \"Sra.\"\n> * `reyQuick`: toma un nombre y le agrega al final \"Rey de los Minisupers\"\n",
+      "test": "describe \"tiposDeSaludos\" $ do \n    it \"reyQuick \\\"Apu\\\"\" $ do \n        reyQuick \"Apu\" `shouldBe` \"Apu Rey de los Minisupers\" \n        \n    it \"sra \\\"Edna\\\"\" $ do \n        sra \"Edna\" `shouldBe` \"Sra. Edna\" \n        \n    it \"sr \\\"Cletus\\\"\" $ do \n        sr \"Cletus\" `shouldBe` \"Sr. Cletus\" \n        \n        \n    it \"sinTitulo \\\"Edna\\\"\" $ do \n        sinTitulo \"Edna\" `shouldBe` \"Edna\" ",
+      "default_content": "",
+      "layout": "input_right",
+      "extra_visible": false,
+      "expectations": [
+        {
+          "binding": "reyQuick",
+          "inspection": "HasBinding"
+        },
+        {
+          "binding": "sra",
+          "inspection": "HasBinding"
+        },
+        {
+          "binding": "sr",
+          "inspection": "HasBinding"
+        },
+        {
+          "binding": "sinTitulo",
+          "inspection": "HasBinding"
+        },
+        {
+          "binding": "*",
+          "inspection": "Except:HasTooShortIdentifiers"
+        },
+        {
+          "binding": "*",
+          "inspection": "Except:HasRedundantParameter"
+        }
+      ]
+    },
+    {
+      "name": "Un Saludo Superior, Parte 4",
+      "type": "problem",
+      "description": "Ahora ya tenemos cuatro formas de \"titular\" a alguien, y una forma de saludarlo. \n\n¿Qué podríamos hacer?\n\nOpción fácil: cuatro funciones `saludar`: \n\n```haskell\nsaludarSr nombre = \"Hola \" ++ sr nombre\nsaludarSra nombre = \"Hola \" ++ sra nombre\n```\n\n_etc.._\n\n¿Genial no?\n\n\n \nNope. Es horrible, repetimos la lógica de saludar tantas veces como formas de titular tengamos. Y no sólo eso, si aparecieran nuevas formas de \"titular\" deberíamos crear nuevas formas de saludar por cada una de ellas.\n\nNormalmente, cuando tenemos este tipo de problemas lo que hacemos es _parametrizar_ lo que varía, es decir, lo recibimos por parámetro. Pero acá lo que cambía no es un número, sino una función. ¿No podríamos parametrizarla?\n\n¡Sí! De eso se trata:\n\n\n```haskell\nsaludar titulador nombre = \"Hola \" ++ titulador nombre\n```\n\nAhora titulador ya no es una función \"fija\"  sino que es un parámetro de saludar!\n\n> No nos creas: copiá y pegá esta función y enviala. Y **probala en la consola**, ya que estamos. \n> \n> Tambien dejamos cargadas las funciones `sr`, `sra`, `plana` y `reyQuick`. Podés usarlas para probar. \n\n\n",
+      "test": "it \"saludar sr \\\"Barney\\\"\" $ do \n  saludar sr \"Barney\" `shouldBe`  \"Hola Sr. Barney\"\n",
+      "default_content": "",
+      "layout": "input_bottom",
+      "extra": "plana = id\nsr x = \"Sr. \" ++ x\nsra x = \"Sra. \" ++ x\nreyQuick x = x ++ \" Rey de los Minisupers\"",
+      "corollary": "Wow :open_mouth:, recién hicimos algo muy interesante: pasamos una función por parámetro. Eso no se ve todos los días, o al menos no fuera del paradigma funcional. \n\nAcá vemos otra consecuencia interesante de que las funciones sean valores: podemos pasarlas por parámetro, podemos asociarlas a una variable, y podemos retornarlas. \n\nEn particular, cuando tenemos **funciones que toman otras funciones**, decimos son **funciones de _orden superior_**. :sunglasses:",
+      "extra_visible": false,
+      "expectations": [
+        {
+          "binding": "saludar",
+          "inspection": "HasBinding"
+        }
+      ]
+    },
+    {
+      "name": "esMenorSegun",
+      "type": "problem",
+      "description": "Veamos si queda claro: definí una función `esMenorSegun` que tome dos valores cualquiera y una función, y que nos diga si el resultado de aplicar la función al primero es menos que aplicar la función al segundo. \n\nEjemplos:\n\n```haskell\nム esMenorSegun 3 4 id\nTrue -- porque id 3 < id 4\n\nム esMenorSegun \"hola\" \"chau\" length\nFalse -- porque length \"hola\" > length \"chau\"\n```\n",
+      "test": "describe \"esMenorSegun\" $ do \n  it \"esMenorSegun 3 4 id == True\" $ do \n    esMenorSegun 3 4 id `shouldBe` True\n\n  it \"esMenorSegun 10 4 id == False\" $ do \n    esMenorSegun 10 4 id `shouldBe` False\n\n  it \"esMenorSegun \\\"hola\\\" \\\"chau\\\" length == False\" $ do \n    esMenorSegun \"hola\" \"chau\" length `shouldBe` False\n\n  it \"esMenorSegun \\\"hey\\\" \\\"hola\\\" length == True\" $ do \n    esMenorSegun \"hey\" \"hola\" length `shouldBe` True\n",
+      "default_content": "",
+      "layout": "input_right",
+      "extra_visible": false,
+      "expectations": [
+        {
+          "binding": "esMenorSegun",
+          "inspection": "HasBinding"
+        }
+      ]
+    },
+    {
+      "name": "Tipos y Orden Superior",
+      "type": "problem",
+      "description": "Explicitar el tipo de una función de orden superior no es difícil: se hace igual que siempre. Por ejemplo, recordemos nuestra función `saludar`: \n\n```haskell\nsaludar titulador nombre = \"Hola \" ++ titulador nombre\n```\n\nÉsta toma **una función de un parámetro** y un nombre (un string), y devuelve un saludo (un string). Entonces, su tipo debería verse de la siguiente forma:\n\n```haskell\nsaludar :: (?? -> ??) -> String -> String\n```\n\nAhora bien, ¿qué va en esos `???`? Simple: la función titulador toma por parámetro un String, y devuelve otro String. Entonces, el tipo de `saludar` es:\n\n\n```haskell\nsaludar :: (String -> String) -> String -> String\n```\n\n> Veamos si queda claro: explicitá el tipo de la siguiente función: \n>\n> ```haskell\n> saludoDoble titulador uno otro = \"Hola \" ++ titulador uno ++ \" y \" ++ titulador otro  \n>```\n",
+      "test": "it \"saludoDoble\" $ do\n  saludoDoble id \"jose\" \"ana\" `shouldBe` \"Hola jose y ana\"  \n",
+      "default_content": "",
+      "layout": "input_bottom",
+      "hint": "Un ejemplo de uso de `saludoDoble` sería:\n\n```haskell\nム saludoDoble sr \"Jose\" \"Juan\"\n\"Hola Sr. Jose y Sr. Juan\"\n```",
+      "extra": "saludoDoble titulador uno otro = \"Hola \" ++ titulador uno ++ \" y \" ++ titulador otro  \n",
+      "extra_visible": false,
+      "expectations": [
+        {
+          "binding": "saludoDoble",
+          "inspection": "Not:HasBinding"
+        },
+        {
+          "binding": "saludoDoble",
+          "inspection": "HasTypeSignature"
+        }
+      ]
+    },
+    {
+      "name": "Tipos complicados",
+      "type": "problem",
+      "description": "¡Desafío! ¡Más funciones misteriosas! Explicitá los tipos de las siguientes funciones: \n\n```haskell\nfuncionMisteriosa1 f = f 2 True\nfuncionMisteriosa2 g = g . length \nfuncionMisteriosa3 h g x = h (g x) True \n```\n",
+      "test": "it \"funcionMisteriosa1 tipa con enteros\" $ do \n  funcionMisteriosa1 const `shouldBe` 2\n  \nit \"funcionMisteriosa1 tipa con floantes\" $ do \n  funcionMisteriosa1 const `shouldBe` (2 :: Float)\n \nit \"funcionMisteriosa1 tipa con booleanos\" $ do \n  funcionMisteriosa1 (\\a b -> a < 5 && b) `shouldBe` (True :: Bool)\n \nit \"funcionMisteriosa2 tipa\" $ do \n  funcionMisteriosa2 (+1) [2, 3] `shouldBe` 3\n  \nit \"functionMisteriosa3 tipa si el último argumento es un número\"$ do\n  funcionMisteriosa3 const (+1) 4 `shouldBe` (5 :: Int)\n\nit \"functionMisteriosa3 tipa si el último argumento es una lista\"$ do\n  funcionMisteriosa3 const (length) [3] `shouldBe` (1 :: Int)\n  \n  ",
+      "default_content": "",
+      "layout": "input_right",
+      "hint": "Revisa el tipo de las funciones que recibís",
+      "extra": "funcionMisteriosa1 f = f 2 True\nfuncionMisteriosa2 g = g . length \nfuncionMisteriosa3 h g x = h (g x) True ",
+      "corollary": "¡Felicitaciones!\n\nEstás empezando a entender esto del orden superior y los tipos de datos, ¿no?\n\nEs el momento de darle la última vuelta de tuerca: combinar todo los visto hasta acá. Acompañanos. ",
+      "extra_visible": false,
+      "expectations": [
+        {
+          "binding": "funcionMisteriosa2",
+          "inspection": "Not:HasBinding"
+        },
+        {
+          "binding": "funcionMisteriosa2",
+          "inspection": "HasTypeSignature"
+        },
+        {
+          "binding": "funcionMisteriosa1",
+          "inspection": "Not:HasBinding"
+        },
+        {
+          "binding": "funcionMisteriosa1",
+          "inspection": "HasTypeSignature"
+        },
+        {
+          "binding": "funcionMisteriosa3",
+          "inspection": "HasTypeSignature"
+        },
+        {
+          "binding": "funcionMisteriosa3",
+          "inspection": "Not:HasBinding"
+        },
+        {
+          "binding": "*",
+          "inspection": "Except:UsesWrongCaseBindings"
+        }
+      ]
+    },
+    {
+      "name": "Juntando todo",
+      "type": "problem",
+      "description": "Repasemos algunas ideas interesantes: \n\n * cuando componemos mediante el `.`, obtenemos una nueva función que combina a las dos que le paso por parámetro\n * cuando aplico a una función con menos argumentos de los que toma, obtengo una nueva función que espera los restantes argumentos \n * las funciones son valores que se pueden retornar, asociar a una variable, pasar por parámetro, etc\n\nEs decir, podemos usar y generar funciones de muchas formas. Y lo mejor es que podemos combinar todas estas ideas. \n\nPrimer ejemplo: he aquí una nueva definición de `esVacio` que usa aplicación parcial y composicion: \n\n```haskell\nesVacio = (==0).length \n```\n\n> Veamos si se entiende: usando aplicación parcial y composición definí una función `esNoVacio` que diga si un string es no vacío. \n>\n> Escribí también su tipo.\n\n ",
+      "test": "it \"\\\"Dr House\\\" no es vacio\" $ do\n   esNoVacio \"Dr House\" `shouldBe` True\n   \nit \"\\\"Tyrion Lannister\\\" no es vacio\" $ do\n   esNoVacio \"Tyrion Lannister\" `shouldBe` True\n   \nit \"\\\"\\\"  es vacio\" $ do\n   esNoVacio \"\" `shouldBe` False",
+      "default_content": "",
+      "layout": "input_right",
+      "hint": "- Existe la función  `not` \n- Para ver si una cosa es distinta que otra, se usa la función `/=` ",
+      "extra": "esVacio :: String -> Bool\nesVacio = (==0).length \n",
+      "corollary": "¡Perfecto!\n\nLa funcion anterior se puede definir de varias formas, he aquí algunas de ellas: \n\n```haskell\nesNoVacio = (/=0).length\n\nesNoVacio = not.(==0).length\n\nesNoVacio = not.esVacio\n\nesNoVacio string = not (esVacio string) \n-- pero esta forma no usa composición ni aplicación parcial\n```\n\nLo interesante es que todas funcionan, hacen lo mismo, y tienen el mismo tipo: `String -> Bool`",
+      "extra_visible": false,
+      "expectations": [
+        {
+          "binding": "esNoVacio",
+          "inspection": "HasBinding"
+        },
+        {
+          "binding": "esNoVacio",
+          "inspection": "HasComposition"
+        },
+        {
+          "binding": "esNoVacio",
+          "inspection": "HasTypeSignature"
+        }
+      ]
+    },
+    {
+      "name": "Para cerrar...",
+      "type": "problem",
+      "description": "Y para cerrar, no podia faltar un último ejercicio en el que usemos todo. \n\n> Definí una función `sumaDeDoblesSegun` que sume los dobles de dos valores, transformados según una función...\n\nEh eh eh... ¿¿lo que??  :fearful:\n\n> ...bueno, bancá, acá vienen los ejemplos: \n>\n> ```haskell\n> ム sumaDeDoblesSegun 1 2 id \n> 6 -- porque 2 * id 1 + 2 * id 2 == 6\n>\n> ム sumaDeDoblesSegun \"hola\" \"mundo\" length \n> 18 -- porque 2 * length \"hola\" + 2 * length \"mundo\" == 18\n> ```\n",
+      "test": "describe \"sumaDeDoblesSegun\" $ do \n  it \"sumaDeDoblesSegun 1 2 id == 6\" $ do \n    sumaDeDoblesSegun 1 2 id `shouldBe` 6\n    \n  it \"sumaDeDoblesSegun 10 20 id == 60\" $ do \n    sumaDeDoblesSegun 10 20 id `shouldBe` 60\n    \n  it \"sumaDeDoblesSegun \\\"hola\\\" \\\"mundo\\\" length== 18\" $ do \n    sumaDeDoblesSegun \"hola\" \"mundo\" length `shouldBe` 18\n    ",
+      "default_content": "",
+      "layout": "input_right",
+      "extra_visible": false,
+      "expectations": [
+        {
+          "binding": "sumaDeDoblesSegun",
+          "inspection": "HasBinding"
+        },
+        {
+          "binding": "sumaDeDoblesSegun",
+          "inspection": "HasComposition"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+    "id": "pdep-utn",
+    "name": "Pdep",
+    "description": "pdep",
+    "authors": "PdeP UTN FRBA",
+    "chapters": [
+        "haskell"
+    ]
+}
