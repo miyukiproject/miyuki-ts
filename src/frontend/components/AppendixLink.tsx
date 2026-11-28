@@ -6,7 +6,9 @@ import { useTranslation } from "react-i18next";
 
 export const AppendixLink = () => {
   const { t } = useTranslation();
-  const { chapterIndex } = useChapter();
+  const { chapter, chapterIndex } = useChapter();
+
+  if (!chapter.appendix) return null;
 
   return (
     <section className="mt-10">

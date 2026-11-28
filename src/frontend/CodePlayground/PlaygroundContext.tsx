@@ -6,7 +6,6 @@ import {
   ProgressScope,
   loadExerciseProgress,
 } from "../helpers/progressStorage";
-import { ProgressStatus } from "../ProgressStatus";
 import type { Exercise } from "../../shared/content/types";
 import { useProgress } from "../hooks/useProgress";
 import {
@@ -76,11 +75,7 @@ export function PlaygroundProvider({
     setPlaygroundView(resetView());
     setCode(exercise.default_content ?? "");
     setNextVisible(isReading || isPlayground);
-  }, [exercise.default_content, resetView]);
-
-  useEffect(() => {
-    reset();
-  }, [exercise, reset]);
+  }, [exercise.default_content, resetView, isReading, isPlayground]);
 
   useEffect(() => {
     let active = true;
