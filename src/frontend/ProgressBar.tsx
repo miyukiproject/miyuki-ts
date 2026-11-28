@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import { ProgressStatus } from "./ProgressStatus";
 import { usePlayground } from "./hooks/usePlayground";
-import { useProgress } from "./contexts/ProgressContext";
+import { useProgress } from "./hooks/useProgress";
 import { useChapter, useExercise, useLesson } from "./routing/scopeContext";
 import { paths } from "./routing/paths";
 

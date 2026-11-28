@@ -10,9 +10,9 @@ import { layout } from "./utils";
 import { PageLayout } from "../components/PageLayout";
 import { ProgressBar } from "../ProgressBar";
 import { ProgressScope } from "../helpers/progressStorage";
-import { useProgress } from "../contexts/ProgressContext";
+import { useProgress } from "../hooks/useProgress";
 import { useNextResource } from "../hooks/useNextResource";
-import { useActiveBook } from "../contexts/ContentContext";
+import { useActiveBook } from "../hooks/useContent";
 import { useChapter, useExercise, useLesson } from "../routing/scopeContext";
 
 const Exercise: React.FC = () => {
@@ -58,7 +58,7 @@ const Exercise: React.FC = () => {
     progressScope,
   ]);
 
-  const exerciseLayout = exercise.layout as keyof typeof layout.container;
+  const exerciseLayout = exercise.layout;
 
   return (
     <PageLayout>

@@ -1,7 +1,5 @@
 import { createContext, useContext } from "react";
-import type { Chapter } from "../components/types/Guide";
-import type { Lesson } from "../components/types/Lesson";
-import type { Exercise } from "../components/types/Exercise";
+import type { Chapter, Exercise, Lesson } from "../../shared/content/types";
 
 // Contextos y hooks de los route scopes (ver ./scopes.tsx).
 

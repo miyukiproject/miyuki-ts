@@ -1,5 +1,5 @@
 import { Outlet, useParams } from "react-router-dom";
-import { useActiveBook } from "../contexts/ContentContext";
+import { useActiveBook } from "../hooks/useContent";
 import { NotFound } from "../components/NotFound";
 import { parseIndex, paths } from "./paths";
 import {

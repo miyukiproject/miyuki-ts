@@ -1,7 +1,7 @@
 import { useTranslation } from "react-i18next";
 import { ChapterCard } from "./ChapterCard";
 import { Heading2 } from "../Title";
-import { useActiveBook } from "../../contexts/ContentContext";
+import { useActiveBook } from "../../hooks/useContent";
 
 export const ChapterList = () => {
   const { t } = useTranslation();

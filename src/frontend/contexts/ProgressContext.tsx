@@ -1,6 +1,4 @@
 import React, {
-  createContext,
-  useContext,
   useState,
   useEffect,
   ReactNode,
@@ -10,35 +8,13 @@ import React, {
 import {
   ProgressScope,
   StoredBookProgress,
-  StoredExerciseProgress,
   loadBookProgress,
   saveExerciseProgress,
   onProgressInfoUpdated,
 } from "../helpers/progressStorage";
 import { ProgressState } from "../model/progress";
 import { ProgressStatus } from "../ProgressStatus";
-
-export interface ProgressContextType {
-  bookProgress: StoredBookProgress | null;
-  saveExercise: (
-    scope: ProgressScope,
-    solution: string,
-    state: ProgressState,
-  ) => Promise<void>;
-  getExerciseProgress: (
-    chapterId: number,
-    lessonId: number,
-    exerciseId: number,
-  ) => StoredExerciseProgress | undefined;
-  getExerciseStatus: (
-    chapterId: number,
-    lessonId: number,
-    exerciseId: number,
-  ) => ProgressStatus;
-  isLoading: boolean;
-  /** true una vez que se cargó el progreso del libro actual al menos una vez */
-  isReady: boolean;
-}
+import { ProgressContext } from "../hooks/useProgress";
 
 type SavedChapter = StoredBookProgress["chapters"][number];
 type SavedLesson = SavedChapter["lessons"][number];
@@ -49,10 +25,6 @@ const progressStatusByState: Record<string, ProgressStatus> = {
   passed_with_warnings: "warning",
   error: "error",
 };
-
-const ProgressContext = createContext<ProgressContextType | undefined>(
-  undefined,
-);
 
 const upsertBookProgress = (
   current: StoredBookProgress | null,
@@ -201,12 +173,4 @@ export const ProgressProvider: React.FC<{
       {children}
     </ProgressContext.Provider>
   );
-};
-
-export const useProgress = () => {
-  const context = useContext(ProgressContext);
-  if (context === undefined) {
-    throw new Error("useProgress must be used within a ProgressProvider");
-  }
-  return context;
 };

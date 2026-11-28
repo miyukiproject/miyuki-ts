@@ -1,7 +1,7 @@
 import { ReactNode } from "react";
 import { useTranslation } from "react-i18next";
-import { useContent } from "../contexts/ContentContext";
-import { useProgress } from "../contexts/ProgressContext";
+import { useContent } from "../hooks/useContent";
+import { useProgress } from "../hooks/useProgress";
 
 export const FullPageSpinner = () => {
   const { t } = useTranslation();

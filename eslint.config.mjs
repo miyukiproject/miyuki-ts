@@ -6,6 +6,19 @@ import reactRefresh from "eslint-plugin-react-refresh";
 import prettier from "eslint-config-prettier";
 import { defineConfig } from "eslint/config";
 
+const base = {
+  extends: [js.configs.recommended, ...tseslint.configs.recommended, prettier],
+  languageOptions: {
+    ecmaVersion: 2020,
+  },
+  rules: {
+    "@typescript-eslint/no-unused-vars": [
+      "warn",
+      { argsIgnorePattern: "^_", varsIgnorePattern: "^_" },
+    ],
+  },
+};
+
 export default defineConfig([
   {
     ignores: [
@@ -18,37 +31,28 @@ export default defineConfig([
     ],
   },
 
+  // React
   {
+    ...base,
     files: ["src/frontend/**/*.{ts,tsx}", "vite.config.ts"],
     extends: [
-      js.configs.recommended,
-      ...tseslint.configs.recommended,
+      ...base.extends,
       reactHooks.configs.flat["recommended-latest"],
       reactRefresh.configs.vite,
-      prettier,
     ],
-    languageOptions: {
-      ecmaVersion: 2020,
-      globals: globals.browser,
-    },
-    rules: {
-      "@typescript-eslint/no-unused-vars": [
-        "warn",
-        { argsIgnorePattern: "^_", varsIgnorePattern: "^_" },
-      ],
-    },
+    languageOptions: { ...base.languageOptions, globals: globals.browser },
   },
 
+  // Electron
   {
+    ...base,
     files: ["src/electron/**/*.ts"],
-    extends: [
-      js.configs.recommended,
-      ...tseslint.configs.recommended,
-      prettier,
-    ],
-    languageOptions: {
-      ecmaVersion: 2020,
-      globals: globals.node,
-    },
+    languageOptions: { ...base.languageOptions, globals: globals.node },
+  },
+
+  // Shared
+  {
+    ...base,
+    files: ["src/shared/**/*.ts"],
   },
 ]);

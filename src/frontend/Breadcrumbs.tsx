@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { useActiveBook } from "./contexts/ContentContext";
+import { useActiveBook } from "./hooks/useContent";
 import {
   useOptionalChapter,
   useOptionalExercise,

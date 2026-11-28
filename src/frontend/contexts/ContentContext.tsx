@@ -1,32 +1,14 @@
-import React, {
-  createContext,
-  useContext,
-  useState,
-  useEffect,
-  useMemo,
-  ReactNode,
-} from "react";
-import type { Book } from "../components/types/Guide";
+import React, { useState, useEffect, useMemo, ReactNode } from "react";
+import type { LoadedBook } from "../../shared/content/types";
 import { loadBooksContent } from "../helpers/content";
-
-export type ContentStatus = "loading" | "ready" | "error";
-
-interface ContentContextType {
-  status: ContentStatus;
-  error: Error | null;
-  books: Map<string, Book>;
-  activeBookId: string | null;
-  setActiveBookId: (id: string) => void;
-}
-
-const ContentContext = createContext<ContentContextType | undefined>(undefined);
+import { ContentContext, ContentStatus } from "../hooks/useContent";
 
 export const ContentProvider: React.FC<{ children: ReactNode }> = ({
   children,
 }) => {
   const [status, setStatus] = useState<ContentStatus>("loading");
   const [error, setError] = useState<Error | null>(null);
-  const [books, setBooks] = useState<Map<string, Book>>(new Map());
+  const [books, setBooks] = useState<LoadedBook[]>([]);
   const [activeBookId, setActiveBookId] = useState<string | null>(null);
 
   useEffect(() => {
@@ -36,7 +18,7 @@ export const ContentProvider: React.FC<{ children: ReactNode }> = ({
       .then((loadedBooks) => {
         if (!active) return;
         setBooks(loadedBooks);
-        setActiveBookId(loadedBooks.keys().next().value ?? null);
+        setActiveBookId(loadedBooks[0]?.id ?? null);
         setStatus("ready");
       })
       .catch((err) => {
@@ -58,24 +40,4 @@ export const ContentProvider: React.FC<{ children: ReactNode }> = ({
   return (
     <ContentContext.Provider value={value}>{children}</ContentContext.Provider>
   );
-};
-
-export const useContent = () => {
-  const context = useContext(ContentContext);
-  if (context === undefined) {
-    throw new Error("useContent must be used within a ContentProvider");
-  }
-  return context;
-};
-
-/**
- * Solo se puede usar debajo de <ContentGate>, que garantiza que el contenido terminó de cargar y que hay un libro seleccionado.
- */
-export const useActiveBook = (): { id: string; book: Book } => {
-  const { books, activeBookId } = useContent();
-  const book = activeBookId ? books.get(activeBookId) : undefined;
-  if (!activeBookId || !book) {
-    throw new Error("useActiveBook must be used within a ContentGate");
-  }
-  return { id: activeBookId, book };
 };

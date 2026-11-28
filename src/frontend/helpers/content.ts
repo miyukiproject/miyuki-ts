@@ -1,4 +1,5 @@
-import type { Book } from "../components/types/Guide";
+import type { LoadedBook } from "../../shared/content/types";
 import { invokeElectron } from "./electron";
 
-export const loadBooksContent = () => invokeElectron<Map<string, Book>>("content:load-books");
+export const loadBooksContent = () =>
+  invokeElectron<LoadedBook[]>("content:load-books");

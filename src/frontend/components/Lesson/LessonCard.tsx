@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import { ExercisesList } from "../../ExercisesList";
 import { Heading3 } from "../Title";
-import { Lesson } from "../types/Lesson";
+import type { Lesson } from "../../../shared/content/types";
 import { paths } from "../../routing/paths";
 
 type LessonCardProps = {

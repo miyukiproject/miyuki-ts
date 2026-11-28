@@ -8,5 +8,24 @@
     "description": null,
     "prompt": "ム ",
     "parserUrl": "https://unpkg.com/yukigo-haskell-parser@0.2.7/dist/bundle.js"
-  }
+  },
+  "lessons": [
+    "01-valores-y-funciones",
+    "02-practica-valores-y-funciones",
+    "03-introduccion-a-los-tipos-de-datos",
+    "04-practica-de-inferencia-de-tipos",
+    "05-aplicacion-parcial-y-orden-superior",
+    "06-practica-aplicacion-parcial-y-orden-superior",
+    "07-alternativas-guardas-y-patrones",
+    "08-practica-guardas-y-pattern-matching",
+    "09-listas",
+    "10-practica-listas",
+    "11-practica-de-inferencia-de-tipos-recargada",
+    "12-dominar-el-mundo-con-nada",
+    "13-expresiones-lambda",
+    "14-modelado",
+    "15-practica-evaluacion-diferida",
+    "16-recursividad",
+    "17-practica-recursividad"
+  ]
 }

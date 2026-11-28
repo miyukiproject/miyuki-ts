@@ -1,41 +1,19 @@
-import {
-  createContext,
-  ReactNode,
-  useCallback,
-  useEffect,
-  useMemo,
-  useState,
-} from "react";
+import { ReactNode, useCallback, useEffect, useMemo, useState } from "react";
 import { ExerciseResult, PlaygroundView } from "../model/common";
 import { useYukigo } from "../hooks/useYukigo";
-import { ProgressScope, loadExerciseProgress } from "../helpers/progressStorage";
+import { PlaygroundContext } from "../hooks/usePlayground";
+import {
+  ProgressScope,
+  loadExerciseProgress,
+} from "../helpers/progressStorage";
 import { ProgressStatus } from "../ProgressStatus";
-import { Exercise } from "../components/types/Exercise";
-import { useProgress } from "../contexts/ProgressContext";
-import { resultStatus, statusFromResult, statusToProgressState } from "../helpers/exerciseStatus";
-
-interface PlaygroundContextType {
-  code: string;
-  setCode: (code: string) => void;
-  results: ExerciseResult;
-  processing: boolean;
-  changeToEditor: () => void;
-  changeToConsole: () => void;
-  changeToLibrary: () => void;
-  isPlayground: boolean;
-  isReading: boolean;
-  playgroundView: PlaygroundView;
-  setPlaygroundView: (view: PlaygroundView) => void;
-  exercise: Exercise;
-  submit: () => void;
-  reset: () => void;
-  isNextVisible: boolean
-  status: ProgressStatus | null
-}
-
-export const PlaygroundContext = createContext<PlaygroundContextType | undefined>(
-  undefined,
-);
+import type { Exercise } from "../../shared/content/types";
+import { useProgress } from "../hooks/useProgress";
+import {
+  resultStatus,
+  statusFromResult,
+  statusToProgressState,
+} from "../helpers/exerciseStatus";
 
 const baseResult: ExerciseResult = {
   tests: null,
@@ -57,16 +35,21 @@ export function PlaygroundProvider({
     [exercise],
   );
   const isReading = useMemo(() => exercise.type === "reading", [exercise]);
-  const resetView = useCallback(() => (isPlayground ? "console" : "editor"), [isPlayground]);
+  const resetView = useCallback(
+    () => (isPlayground ? "console" : "editor"),
+    [isPlayground],
+  );
 
   const { runTests, runAnalysis } = useYukigo();
   const [code, setCode] = useState<string>(exercise.default_content ?? "");
   const [processing, setProcessing] = useState<boolean>(false);
-  const { saveExercise } = useProgress()
+  const { saveExercise } = useProgress();
 
   // si hay progreso hecho en el ejercicio esto deberia estar en true
-  const [isNextVisible, setNextVisible] = useState<boolean>(isReading || isPlayground)
-  
+  const [isNextVisible, setNextVisible] = useState<boolean>(
+    isReading || isPlayground,
+  );
+
   const [playgroundView, setPlaygroundView] =
     useState<PlaygroundView>(resetView());
 
@@ -77,9 +60,9 @@ export function PlaygroundProvider({
   });
 
   const status = useMemo(
-  () => statusFromResult(results, processing),
-  [results, processing],
-);
+    () => statusFromResult(results, processing),
+    [results, processing],
+  );
 
   const changeToEditor = useCallback(() => setPlaygroundView("editor"), []);
 
@@ -92,7 +75,7 @@ export function PlaygroundProvider({
     setResults(baseResult);
     setPlaygroundView(resetView());
     setCode(exercise.default_content ?? "");
-    setNextVisible(isReading || isPlayground)
+    setNextVisible(isReading || isPlayground);
   }, [exercise.default_content, resetView]);
 
   useEffect(() => {
@@ -102,14 +85,16 @@ export function PlaygroundProvider({
   useEffect(() => {
     let active = true;
 
-    void loadExerciseProgress(progressScope).then((savedProgress) => {
-      if (!active || !savedProgress) {
-        return;
-      }
+    void loadExerciseProgress(progressScope)
+      .then((savedProgress) => {
+        if (!active || !savedProgress) {
+          return;
+        }
 
-      setCode(savedProgress.solution);
-      setNextVisible(true);
-    }).catch(() => undefined);
+        setCode(savedProgress.solution);
+        setNextVisible(true);
+      })
+      .catch(() => undefined);
 
     return () => {
       active = false;
@@ -123,7 +108,7 @@ export function PlaygroundProvider({
       const { ast, testResults } = runTests(
         code,
         exercise.extra ?? "",
-        exercise.test,
+        exercise.test ?? "",
       );
       const testsStatus = resultStatus(testResults);
 
@@ -150,7 +135,7 @@ export function PlaygroundProvider({
     } finally {
       setTimeout(() => {
         setProcessing(false);
-        setNextVisible(true)
+        setNextVisible(true);
       }, 400); // delay artificial para dar la sensacion de carga
       // miyuki is just too fast bro...
     }
@@ -173,7 +158,7 @@ export function PlaygroundProvider({
       exercise,
       submit,
       reset,
-      status
+      status,
     }),
     [
       code,
@@ -189,7 +174,7 @@ export function PlaygroundProvider({
       exercise,
       submit,
       reset,
-      status
+      status,
     ],
   );
 
@@ -199,4 +184,3 @@ export function PlaygroundProvider({
     </PlaygroundContext.Provider>
   );
 }
-

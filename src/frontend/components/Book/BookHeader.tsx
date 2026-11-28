@@ -2,7 +2,7 @@ import { useTranslation } from "react-i18next";
 import { Heading1 } from "../Title";
 import IntroBanner from "./IntroBanner";
 import { Link } from "react-router-dom";
-import { useActiveBook } from "../../contexts/ContentContext";
+import { useActiveBook } from "../../hooks/useContent";
 import { paths } from "../../routing/paths";
 
 export const BookHeader = () => {

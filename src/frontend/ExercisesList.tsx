@@ -1,7 +1,7 @@
 import { statusIcon } from "./helpers/statusIcon";
 import { Link } from "react-router-dom";
-import { useProgress } from "./contexts/ProgressContext";
-import { Lesson } from "./components/types/Lesson";
+import { useProgress } from "./hooks/useProgress";
+import type { Lesson } from "../shared/content/types";
 import { paths } from "./routing/paths";
 
 type ExercisesListProps = {

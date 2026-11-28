@@ -1,5 +1,5 @@
 import { useTranslation } from "react-i18next";
-import { useActiveBook } from "../contexts/ContentContext";
+import { useActiveBook } from "../hooks/useContent";
 import { useChapter, useExercise, useLesson } from "../routing/scopeContext";
 import { paths } from "../routing/paths";
 
