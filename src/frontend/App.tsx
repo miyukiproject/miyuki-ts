@@ -5,6 +5,7 @@ import ScrollToTop from "./ScrollToTop";
 import "./i18n";
 import { BookView } from "./components/Book/BookView";
 import { Chapter } from "./components/Chapter/Chapter";
+import { Appendix } from "./components/Chapter/Appendix";
 import { Lesson } from "./components/Lesson/Lesson";
 import Exercise from "./Exercise/Exercise";
 import { ProgressProvider } from "./contexts/ProgressContext";
@@ -22,6 +23,7 @@ function AppRoutes() {
         <Route path="/" element={<BookView />} />
         <Route path="/chapters/:chapterId" element={<ChapterScope />}>
           <Route index element={<Chapter />} />
+          <Route path="appendix" element={<Appendix />} />
           <Route path="lessons/:lessonId" element={<LessonScope />}>
             <Route index element={<Lesson />} />
             <Route path="exercises/:exerciseId" element={<ExerciseScope />}>
