@@ -21,7 +21,7 @@ export type ChapterProgress = {
 };
 
 export type BookProgress = {
-  book_id: number;
+  book_id: string;
   chapters: ChapterProgress[];
 };
 
@@ -34,7 +34,7 @@ type ProgressSettings = {
 };
 
 export type ProgressScope = {
-  bookId: number;
+  bookId: string;
   chapterId: number;
   lessonId: number;
   exerciseId: number;
@@ -83,7 +83,7 @@ const storageFilePath = () => {
   return filePath;
 };
 
-const ensureDirectory = (directory: string) => {
+export const ensureDirectory = (directory: string) => {
   mkdirSync(directory, { recursive: true });
 };
 
@@ -120,7 +120,7 @@ const writeProgressFile = (progressFile: ProgressFile) => {
   writeFileSync(filePath, JSON.stringify(progressFile, null, 2), "utf-8");
 };
 
-const readBookProgress = (bookId: number): BookProgress => {
+const readBookProgress = (bookId: string): BookProgress => {
   const progressFile = readProgressFile();
   const book = progressFile.books.find((item) => item.book_id === bookId);
 
@@ -263,4 +263,4 @@ export const loadExerciseProgress = ({
   return exercise ?? null;
 };
 
-export const loadBookProgress = (bookId: number) => readBookProgress(bookId);
+export const loadBookProgress = (bookId: string) => readBookProgress(bookId);

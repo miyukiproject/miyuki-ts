@@ -1,14 +1,14 @@
-import { SubmissionStatus } from "../model/submission";
+import { ProgressStatus } from "../ProgressStatus";
 
-export function statusIcon(status: SubmissionStatus) {
+export function statusIcon(status: ProgressStatus) {
   const colorClass = (() => {
     switch (status) {
       case "passed":
         return "text-green-500";
-      case "passed_with_warnings":
+      case "warning":
         return "text-yellow-500";
       case "failed":
-      case "errored":
+      case "error":
         return "text-red-500";
       default:
         return "text-gray-400";

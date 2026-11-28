@@ -1,14 +1,11 @@
+import { NextResource } from "../hooks/useNextResource";
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router";
 
 type ButtonProps = {
-  nextResource: {
-    name: string;
-    to: string;
-    kind: string;
-  };
+  nextResource: NextResource;
   onClick?: () => void;
-}
+};
 
 const NextButton = ({ nextResource, onClick }: ButtonProps) => {
   const { t } = useTranslation();
@@ -17,7 +14,8 @@ const NextButton = ({ nextResource, onClick }: ButtonProps) => {
     <Link
       to={nextResource.to}
       className="hover:text-white block w-full mt-4 bg-mumuki-rose hover:bg-mumuki-rose-darken text-white py-3 rounded font-semibold text-center"
-      onClick={onClick}>
+      onClick={onClick}
+    >
       {t("navigationContinue", {
         kind: nextResource.kind,
         name: nextResource.name,
@@ -25,6 +23,6 @@ const NextButton = ({ nextResource, onClick }: ButtonProps) => {
       →
     </Link>
   );
-}
+};
 
-export default NextButton
+export default NextButton;

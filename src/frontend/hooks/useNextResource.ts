@@ -1,50 +1,51 @@
 import { useTranslation } from "react-i18next";
-import { functional, chapters } from "../model/book";
+import { useActiveBook } from "../hooks/useContent";
+import { useChapter, useExercise, useLesson } from "../routing/scopeContext";
+import { paths } from "../routing/paths";
 
-const exerciseModules = import.meta.glob("../../exercises/**/*", { eager: true });
+export type NextResource = {
+  name: string;
+  to: string;
+  kind: string;
+};
 
-export const useNextResource = (chapterId: number, lessonId: number, exerciseId: number) => {
+export const useNextResource = (): NextResource => {
   const { t } = useTranslation();
+  const { book } = useActiveBook();
+  const { chapter, chapterIndex } = useChapter();
+  const { lesson, lessonIndex } = useLesson();
+  const { exerciseIndex } = useExercise();
 
-  // For now we assume the current chapter is 'functional' if cId is 1
-  // In a real app, we would look up the chapter by cId
-  const chapter = chapters.find(c => c.id === chapterId) || functional;
-
-  const lessonUrl = chapter.lessons[lessonId - 1];
-  const lessonModule: any = exerciseModules[`../../exercises/${lessonUrl}.json`];
-  const lesson = lessonModule.default;
-  const nextExercise = lesson.exercises[exerciseId];
-
+  const nextExercise = lesson.exercises[exerciseIndex + 1];
   if (nextExercise) {
     return {
       name: nextExercise.name,
-      to: `/chapters/${chapterId}/lessons/${lessonId}/exercises/${exerciseId + 1}`,
+      to: paths.exercise(chapterIndex, lessonIndex, exerciseIndex + 1),
       kind: t("exercise"),
     };
   }
 
-  const nextLessonUrl = chapter.lessons[lessonId];
-  if (nextLessonUrl) {
-    const nextLessonModule: any = exerciseModules[`../../exercises/${nextLessonUrl}.json`];
+  const nextLesson = chapter.lessons[lessonIndex + 1];
+  if (nextLesson) {
     return {
-      name: nextLessonModule.default.name,
-      to: `/chapters/${chapterId}/lessons/${lessonId + 1}/exercises/1`,
+      name: nextLesson.name,
+      to: paths.exercise(chapterIndex, lessonIndex + 1, 0),
       kind: t("lesson"),
     };
   }
 
-  const nextChapter = chapters.find(c => c.id === chapterId + 1);
+  const nextChapter = book.chapters[chapterIndex + 1];
   if (nextChapter) {
     return {
       name: nextChapter.name,
-      to: `/chapters/${chapterId + 1}`,
+      to: paths.chapter(chapterIndex + 1),
       kind: t("chapter"),
     };
   }
 
   return {
     name: t("home"),
-    to: "/",
+    to: paths.book(),
     kind: t("home"),
   };
 };
