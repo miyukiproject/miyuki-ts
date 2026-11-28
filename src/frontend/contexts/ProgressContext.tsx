@@ -35,7 +35,9 @@ export interface ProgressContextType {
     lessonId: number,
     exerciseId: number,
   ) => ProgressStatus;
-  isLoading: boolean
+  isLoading: boolean;
+  /** true una vez que se cargó el progreso del libro actual al menos una vez */
+  isReady: boolean;
 }
 
 type SavedChapter = StoredBookProgress["chapters"][number];
@@ -107,6 +109,7 @@ export const ProgressProvider: React.FC<{
   children: ReactNode;
 }> = ({ bookId, children }) => {
   const [isLoading, setIsLoading] = useState(true);
+  const [loadedBookId, setLoadedBookId] = useState<string | null>(null);
   const [bookProgress, setBookProgress] = useState<StoredBookProgress | null>(
     null,
   );
@@ -122,12 +125,14 @@ export const ProgressProvider: React.FC<{
         .then((savedProgress) => {
           if (active && requestId === loadRequestId.current) {
             setBookProgress(savedProgress);
+            setLoadedBookId(bookId);
             setIsLoading(false);
           }
         })
         .catch(() => {
           if (active && requestId === loadRequestId.current) {
             setBookProgress(null);
+            setLoadedBookId(bookId);
             setIsLoading(false);
           }
         });
@@ -189,7 +194,8 @@ export const ProgressProvider: React.FC<{
         saveExercise,
         getExerciseProgress,
         getExerciseStatus,
-        isLoading
+        isLoading,
+        isReady: loadedBookId === bookId,
       }}
     >
       {children}

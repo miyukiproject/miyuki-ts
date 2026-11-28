@@ -1,47 +1,51 @@
 import { useTranslation } from "react-i18next";
-import { useContent } from "../contexts/ContentContext";
-import { useParams } from "react-router-dom";
+import { useActiveBook } from "../contexts/ContentContext";
+import { useChapter, useExercise, useLesson } from "../routing/scopeContext";
+import { paths } from "../routing/paths";
 
-export const useNextResource = () => {
+export type NextResource = {
+  name: string;
+  to: string;
+  kind: string;
+};
+
+export const useNextResource = (): NextResource => {
   const { t } = useTranslation();
-  const { chapterId, lessonId, exerciseId } = useParams()
-  const { getChapter, getLesson, getExercise } = useContent()
+  const { book } = useActiveBook();
+  const { chapter, chapterIndex } = useChapter();
+  const { lesson, lessonIndex } = useLesson();
+  const { exerciseIndex } = useExercise();
 
-  const nextExercise = getExercise(
-    Number(exerciseId) + 1,
-    chapterId,
-    lessonId,
-  );
-
+  const nextExercise = lesson.exercises[exerciseIndex + 1];
   if (nextExercise) {
     return {
       name: nextExercise.name,
-      to: `/chapters/${chapterId}/lessons/${lessonId}/exercises/${Number(exerciseId) + 1}`,
+      to: paths.exercise(chapterIndex, lessonIndex, exerciseIndex + 1),
       kind: t("exercise"),
     };
   }
 
-  const nextLesson = getLesson(Number(lessonId) + 1, chapterId);
+  const nextLesson = chapter.lessons[lessonIndex + 1];
   if (nextLesson) {
     return {
       name: nextLesson.name,
-      to: `/chapters/${chapterId}/lessons/${Number(lessonId) + 1}/exercises/0`,
+      to: paths.exercise(chapterIndex, lessonIndex + 1, 0),
       kind: t("lesson"),
     };
   }
 
-  const nextChapter = getChapter(Number(chapterId) + 1);
+  const nextChapter = book.chapters[chapterIndex + 1];
   if (nextChapter) {
     return {
       name: nextChapter.name,
-      to: `/chapters/${Number(chapterId) + 1}`,
+      to: paths.chapter(chapterIndex + 1),
       kind: t("chapter"),
     };
   }
 
   return {
     name: t("home"),
-    to: "/",
+    to: paths.book(),
     kind: t("home"),
   };
 };

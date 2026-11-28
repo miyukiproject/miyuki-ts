@@ -8,27 +8,39 @@ import { Chapter } from "./components/Chapter/Chapter";
 import { Lesson } from "./components/Lesson/Lesson";
 import Exercise from "./Exercise/Exercise";
 import { ProgressProvider } from "./contexts/ProgressContext";
-import { ContentProvider, useContent } from "./contexts/ContentContext";
+import { ContentProvider, useActiveBook } from "./contexts/ContentContext";
+import { ContentGate, ProgressGate } from "./components/Gates";
+import { NotFound } from "./components/NotFound";
+import { ChapterScope, ExerciseScope, LessonScope } from "./routing/scopes";
 
-function ContentWrapper() {
-  const { activeBookId } = useContent()
+function AppRoutes() {
   return (
-    <ProgressProvider bookId={activeBookId}>
-      <HashRouter>
-        <ScrollToTop />
-        <Routes>
-          <Route path="/" element={<BookView />} />
-          <Route path="/chapters/:chapterId" element={<Chapter />} />
-          <Route
-            path="/chapters/:chapterId/lessons/:lessonId"
-            element={<Lesson />}
-          />
-          <Route
-            path="/chapters/:chapterId/lessons/:lessonId/exercises/:exerciseId"
-            element={<Exercise />}
-          />
-        </Routes>
-      </HashRouter>
+    <HashRouter>
+      <ScrollToTop />
+      <Routes>
+        <Route path="/" element={<BookView />} />
+        <Route path="/chapters/:chapterId" element={<ChapterScope />}>
+          <Route index element={<Chapter />} />
+          <Route path="lessons/:lessonId" element={<LessonScope />}>
+            <Route index element={<Lesson />} />
+            <Route path="exercises/:exerciseId" element={<ExerciseScope />}>
+              <Route index element={<Exercise />} />
+            </Route>
+          </Route>
+        </Route>
+        <Route path="*" element={<NotFound />} />
+      </Routes>
+    </HashRouter>
+  );
+}
+
+function ActiveBookProviders() {
+  const { id } = useActiveBook();
+  return (
+    <ProgressProvider bookId={id}>
+      <ProgressGate>
+        <AppRoutes />
+      </ProgressGate>
     </ProgressProvider>
   );
 }
@@ -36,8 +48,11 @@ function ContentWrapper() {
 function App() {
   return (
     <ContentProvider>
-      <ContentWrapper></ContentWrapper>
+      <ContentGate>
+        <ActiveBookProviders />
+      </ContentGate>
     </ContentProvider>
   );
 }
+
 export default App;

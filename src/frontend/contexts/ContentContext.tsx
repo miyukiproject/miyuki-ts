@@ -3,25 +3,20 @@ import React, {
   useContext,
   useState,
   useEffect,
+  useMemo,
   ReactNode,
-  Dispatch,
-  SetStateAction,
 } from "react";
-import type { Book, Chapter } from "../components/types/Guide";
+import type { Book } from "../components/types/Guide";
 import { loadBooksContent } from "../helpers/content";
-import { Lesson } from "../components/types/Lesson";
-import { Exercise } from "../components/types/Exercise";
+
+export type ContentStatus = "loading" | "ready" | "error";
 
 interface ContentContextType {
-  books: Map<string, Book>;
-  isLoading: boolean;
+  status: ContentStatus;
   error: Error | null;
-  activeBookId: string;
-  setActiveBookId: Dispatch<SetStateAction<string>>;
-  getBook: () => Book | undefined
-  getChapter: (id?: string | number) => Chapter | undefined;
-  getLesson: (id?: string | number, chId?: string | number) => Lesson | undefined;
-  getExercise: (id?: string | number, chId?: string | number, leId?: string | number) => Exercise | undefined;
+  books: Map<string, Book>;
+  activeBookId: string | null;
+  setActiveBookId: (id: string) => void;
 }
 
 const ContentContext = createContext<ContentContextType | undefined>(undefined);
@@ -29,29 +24,25 @@ const ContentContext = createContext<ContentContextType | undefined>(undefined);
 export const ContentProvider: React.FC<{ children: ReactNode }> = ({
   children,
 }) => {
-  const [books, setBooks] = useState<Map<string, Book>>(new Map());
-  const [isLoading, setIsLoading] = useState<boolean>(true);
+  const [status, setStatus] = useState<ContentStatus>("loading");
   const [error, setError] = useState<Error | null>(null);
-  const [activeBookId, setActiveBookId] = useState<string>("AsB6GTicRoNpX8s3C+6rbPY7scg=");
+  const [books, setBooks] = useState<Map<string, Book>>(new Map());
+  const [activeBookId, setActiveBookId] = useState<string | null>(null);
 
   useEffect(() => {
-    setIsLoading(true)
     let active = true;
+
     loadBooksContent()
       .then((loadedBooks) => {
         if (!active) return;
         setBooks(loadedBooks);
-        const firstKey = Array.from(loadedBooks.keys())[0];
-        if (firstKey) {
-          setActiveBookId(firstKey);
-        }
-        setIsLoading(false);
+        setActiveBookId(loadedBooks.keys().next().value ?? null);
+        setStatus("ready");
       })
       .catch((err) => {
         if (!active) return;
-        console.error("Failed to load books content", err);
         setError(err instanceof Error ? err : new Error(String(err)));
-        setIsLoading(false);
+        setStatus("error");
       });
 
     return () => {
@@ -59,28 +50,13 @@ export const ContentProvider: React.FC<{ children: ReactNode }> = ({
     };
   }, []);
 
-  const getBook = () => books.get(activeBookId)
-  const getChapter = (id?: string | number) => getBook()?.chapters[Number(id)];
-  const getLesson = (id?: string | number, chId?: string | number) => getChapter(chId)?.lessons[Number(id)];
-  const getExercise = (id?: string | number, chId?: string | number, leId?: string | number) =>
-    getLesson(leId, chId)?.exercises[Number(id)];
+  const value = useMemo(
+    () => ({ status, error, books, activeBookId, setActiveBookId }),
+    [status, error, books, activeBookId],
+  );
 
   return (
-    <ContentContext.Provider
-      value={{
-        books,
-        isLoading,
-        error,
-        activeBookId,
-        setActiveBookId,
-        getBook,
-        getChapter,
-        getLesson,
-        getExercise,
-      }}
-    >
-      {children}
-    </ContentContext.Provider>
+    <ContentContext.Provider value={value}>{children}</ContentContext.Provider>
   );
 };
 
@@ -90,4 +66,16 @@ export const useContent = () => {
     throw new Error("useContent must be used within a ContentProvider");
   }
   return context;
+};
+
+/**
+ * Solo se puede usar debajo de <ContentGate>, que garantiza que el contenido terminó de cargar y que hay un libro seleccionado.
+ */
+export const useActiveBook = (): { id: string; book: Book } => {
+  const { books, activeBookId } = useContent();
+  const book = activeBookId ? books.get(activeBookId) : undefined;
+  if (!activeBookId || !book) {
+    throw new Error("useActiveBook must be used within a ContentGate");
+  }
+  return { id: activeBookId, book };
 };

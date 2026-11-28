@@ -1,6 +1,5 @@
 import React, { useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Link, useParams } from "react-router-dom";
 import { Heading1 } from "../components/Title";
 import CodePlayground from "../CodePlayground/CodePlayground";
 import { PlaygroundProvider } from "../CodePlayground/PlaygroundContext";
@@ -13,86 +12,51 @@ import { ProgressBar } from "../ProgressBar";
 import { ProgressScope } from "../helpers/progressStorage";
 import { useProgress } from "../contexts/ProgressContext";
 import { useNextResource } from "../hooks/useNextResource";
-import { useContent } from "../contexts/ContentContext";
+import { useActiveBook } from "../contexts/ContentContext";
+import { useChapter, useExercise, useLesson } from "../routing/scopeContext";
 
 const Exercise: React.FC = () => {
   const { t } = useTranslation();
-  const { chapterId, lessonId, exerciseId } = useParams();
 
+  const { id: bookId } = useActiveBook();
+  const { chapterIndex } = useChapter();
+  const { lessonIndex } = useLesson();
+  const { exercise, exerciseIndex } = useExercise();
   const { isLoading, saveExercise, getExerciseProgress } = useProgress();
-  const { activeBookId, getLesson, getExercise } = useContent();
   const nextResource = useNextResource();
-
-  const exerciseIndex = Number(exerciseId);
-  const exercise = getExercise(exerciseId, chapterId, lessonId);
-  const lesson = getLesson(lessonId, chapterId);
 
   const progressScope: ProgressScope = useMemo(
     () => ({
-      bookId: activeBookId,
-      chapterId: Number(chapterId),
-      lessonId: Number(lessonId),
+      bookId,
+      chapterId: chapterIndex,
+      lessonId: lessonIndex,
       exerciseId: exerciseIndex,
     }),
-    [activeBookId, chapterId, exerciseIndex, lessonId],
+    [bookId, chapterIndex, lessonIndex, exerciseIndex],
   );
 
   const [showHint, setShowHint] = useState<boolean>(false);
 
+  // Los ejercicios de lectura se marcan como resueltos al visitarlos.
   useEffect(() => {
-    if (isLoading || !exercise || exercise.type !== "reading") {
-      return;
-    }
+    if (isLoading || exercise.type !== "reading") return;
 
-    const cId = Number(chapterId);
-    const lId = Number(lessonId);
-
-    const isAlreadySaved =
-      getExerciseProgress(cId, lId, exerciseIndex)?.state === "passed";
-
-    if (isAlreadySaved) {
-      return;
-    }
+    const alreadyPassed =
+      getExerciseProgress(chapterIndex, lessonIndex, exerciseIndex)?.state ===
+      "passed";
+    if (alreadyPassed) return;
 
     void saveExercise(progressScope, "", "passed");
   }, [
     isLoading,
-    exercise,
-    chapterId,
-    lessonId,
+    exercise.type,
+    chapterIndex,
+    lessonIndex,
     exerciseIndex,
     getExerciseProgress,
     saveExercise,
     progressScope,
   ]);
-
-  if (!exercise) {
-    return (
-      <PageLayout>
-        <div className="bg-white border rounded-lg p-8 my-6 text-center">
-          <h2 className="text-2xl font-bold text-gray-800 mb-2">
-            {t("exerciseNotFound", { defaultValue: "Ejercicio no encontrado" })}
-          </h2>
-          <p className="text-gray-600 mb-6">
-            {t("exerciseNotFoundDescription", {
-              defaultValue:
-                "El ejercicio solicitado no existe o no se pudo cargar.",
-            })}
-          </p>
-          <Link
-            to={
-              chapterId && lessonId
-                ? `/chapters/${chapterId}/lessons/${lessonId}`
-                : "/"
-            }
-            className="inline-block bg-mumuki-rose hover:bg-mumuki-rose-darken text-white px-5 py-2.5 rounded font-medium"
-          >
-            {t("backToLesson", { defaultValue: "Volver a la lección" })}
-          </Link>
-        </div>
-      </PageLayout>
-    );
-  }
 
   const exerciseLayout = exercise.layout as keyof typeof layout.container;
 
@@ -100,13 +64,13 @@ const Exercise: React.FC = () => {
     <PageLayout>
       <Heading1>
         {t("exerciseTitle", {
-          number: Number(exerciseId) + 1,
+          number: exerciseIndex + 1,
           name: exercise.name,
         })}
       </Heading1>
 
       <PlaygroundProvider exercise={exercise} progressScope={progressScope}>
-        <ProgressBar currentIndex={exerciseIndex} exercises={lesson?.exercises ?? []} />
+        <ProgressBar />
         <div className={`${layout.container[exerciseLayout]} gap-6`}>
           <Assignment
             exercise={exercise}

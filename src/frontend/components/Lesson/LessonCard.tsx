@@ -2,27 +2,34 @@ import { Link } from "react-router-dom";
 import { ExercisesList } from "../../ExercisesList";
 import { Heading3 } from "../Title";
 import { Lesson } from "../types/Lesson";
+import { paths } from "../../routing/paths";
 
-type LessonCard = {
+type LessonCardProps = {
   lesson: Lesson;
-  id: number;
-  chapterId: number;
+  lessonIndex: number;
+  chapterIndex: number;
 };
 
-export const LessonCard = ({ lesson, id, chapterId }: LessonCard) => {
-  return (
-    <div key={id} className="mb-8">
-      <Heading3>
-        {id + 1}.{" "}
-        <Link
-          to={`/chapters/${chapterId}/lessons/${id}`}
-          className="hover:underline"
-        >
-          {lesson.name}
-        </Link>
-      </Heading3>
+export const LessonCard = ({
+  lesson,
+  lessonIndex,
+  chapterIndex,
+}: LessonCardProps) => (
+  <div className="mb-8">
+    <Heading3>
+      {lessonIndex + 1}.{" "}
+      <Link
+        to={paths.lesson(chapterIndex, lessonIndex)}
+        className="hover:underline"
+      >
+        {lesson.name}
+      </Link>
+    </Heading3>
 
-      <ExercisesList lesson={lesson} />
-    </div>
-  );
-};
+    <ExercisesList
+      lesson={lesson}
+      chapterIndex={chapterIndex}
+      lessonIndex={lessonIndex}
+    />
+  </div>
+);

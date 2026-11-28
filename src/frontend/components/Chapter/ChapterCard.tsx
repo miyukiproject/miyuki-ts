@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import { Heading3 } from "../Title";
 import { Description } from "../Description";
 import { Chapter } from "../types/Guide";
+import { paths } from "../../routing/paths";
 
 type ChapterCardProps = {
   index: number
@@ -13,7 +14,7 @@ export const ChapterCard = ({ index, chapter }: ChapterCardProps) => (
     <Heading3>
       {index + 1}.{" "}
       <Link
-        to={`chapters/${index}`}
+        to={paths.chapter(index)}
         className="text-mumuki-skyblue hover:underline">
         {chapter.name}
       </Link>

@@ -1,14 +1,11 @@
+import { NextResource } from "../hooks/useNextResource";
 import { useEffect, useRef } from "react";
 import { usePlayground } from "../hooks/usePlayground";
 import Feedback from "../Feedback";
 import NextButton from "./NextButton";
 
 type FeedbackAreaProps = {
-  nextResource: {
-    name: string;
-    to: string;
-    kind: string;
-  };
+  nextResource: NextResource;
 };
 
 const FeedbackArea = ({ nextResource }: FeedbackAreaProps) => {

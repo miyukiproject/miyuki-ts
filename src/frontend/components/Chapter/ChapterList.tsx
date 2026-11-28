@@ -1,13 +1,11 @@
 import { useTranslation } from "react-i18next";
 import { ChapterCard } from "./ChapterCard";
 import { Heading2 } from "../Title";
-import { useContent } from "../../contexts/ContentContext";
+import { useActiveBook } from "../../contexts/ContentContext";
 
 export const ChapterList = () => {
   const { t } = useTranslation();
-  const { getBook } = useContent();
-  const book = getBook();
-  if (!book) return;
+  const { book } = useActiveBook();
   return (
     <section className="lg:w-2/3 mx-auto">
       <Heading2>{t("chapters")}</Heading2>

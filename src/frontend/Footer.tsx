@@ -1,10 +1,8 @@
 import { useTranslation } from "react-i18next";
 import { Description } from "./components/Description";
-import { useContent } from "./contexts/ContentContext";
-import { useParams } from "react-router-dom";
+import { useOptionalLesson } from "./routing/scopeContext";
 
 const currentYear = new Date().getFullYear();
-const brandBlueClass = "text-[#3998d8]";
 const brandLinkClass =
   "inline-flex items-center gap-1.5 underline-offset-2 text-[#3998d8] hover:text-[#3998d8]";
 
@@ -13,9 +11,7 @@ const socialButtonClass =
 
 const Footer = () => {
   const { t } = useTranslation();
-  const { lessonId, chapterId } = useParams();
-  const { getLesson } = useContent();
-  const lesson = getLesson(lessonId, chapterId);
+  const lesson = useOptionalLesson()?.lesson;
   return (
     <footer className="mt-14">
       <div className="border-t border-gray-300 pt-2 font-lato">
