@@ -45,8 +45,10 @@ const documentsDirectory = () => app.getPath("documents");
 
 const settingsPath = () => join(userDataDirectory(), "progress-settings.json");
 
+export const miyukiPath = () => join(documentsDirectory(), "Miyuki")
+
 const defaultProgressFilePath = () =>
-  join(documentsDirectory(), "Miyuki", "progress.miyuki");
+  join(miyukiPath(), "progress.miyuki");
 
 const readSettings = (): ProgressSettings => {
   try {
