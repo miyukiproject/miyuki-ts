@@ -1,0 +1,317 @@
+{
+  "name": "Práctica de Inferencia de Tipos, Recargada",
+  "description": "¡Hola, soy úna práctica sobre inferencia de tipos! \n\nTal vez me recuerden de lecciones pasadas, como la primera practica de inferencia o la que tenía funciones misteriosas...\n\nDominar la inferencia de tipos no es fácil, más cuando sumamos funciones de orden superior. Así que en esta lección práctica, vamos a ejercitar más sobre esto. ",
+  "authors": "Franco Leonardo Bulgarelli y Federico Scarpa",
+  "corollary": "",
+  "expectations": [],
+  "exercises": [
+    {
+      "name": "tipos-01",
+      "type": "problem",
+      "description": "Escribir el tipo de la siguiente función:\n\n```Haskell\nf1 a b = a b\n```\n\n**Nota**: no definir la función, sólo escribir su tipo en la forma\n\n```Haskell\nf1 :: ....\n```\n",
+      "test": "describe \"tipos1\" $ do\n  it \"la expresion f1 even 2 == True debería tipar\" $ do\n    (f1 even 2) `shouldBe` True\n\n  it \"la expresion f1 not True == True debería tipar\" $ do\n    (f1 not True) `shouldBe` False\n\n",
+      "default_content": "",
+      "layout": "input_right",
+      "hint": "Pensar que las siguientes expresiones deberían tipar:\n\n* `f1 even 2 == True`\n* `f1 not True == True`\n",
+      "extra": "f1 a b = a b\n",
+      "extra_visible": false,
+      "expectations": [
+        {
+          "binding": "f1",
+          "inspection": "HasTypeSignature"
+        }
+      ]
+    },
+    {
+      "name": "tipos-02",
+      "type": "problem",
+      "description": "Escribir el tipo de la siguiente función:\n\n```Haskell\nf1 x y z = x y || x z\n```\n\n**Nota**: no definir la función, sólo escribir su tipo en la forma\n\n```Haskell\nf1 :: ....\n```\n",
+      "test": "describe \"tipos2\" $ do\n  it \"la expresion f1 even 2 3 == True debería tipar\" $ do\n    (f1 even 2 3) `shouldBe` True\n\n  it \"la expresion f1 null [] [4] == True debería tipar\" $ do\n    (f1 null [] [4]) `shouldBe` True\n\n",
+      "default_content": "",
+      "layout": "input_right",
+      "hint": "Pensar que las siguientes expresiones deberían tipar:\n\n* `f1 even 2 3 == True`\n* `f1 null [] [4] == True`\n",
+      "extra": "f1 x y z = x y || x z\n",
+      "extra_visible": false,
+      "expectations": [
+        {
+          "binding": "f1",
+          "inspection": "HasTypeSignature"
+        }
+      ]
+    },
+    {
+      "name": "tipos-03",
+      "type": "problem",
+      "description": "Escribir el tipo de la siguiente función:\n\n```Haskell\nf1 m x y z = z (m x) (m y)\n```\n\n**Nota**: no definir la función, sólo escribir su tipo en la forma\n\n```Haskell\nf1 :: ....\n```\n",
+      "test": "describe \"tipos3\" $ do\n  it \"la expresion f1 succ 1 2 (+) == 5 debería tipar\" $ do\n    (f1 succ 1 2 (+) == 5) `shouldBe` True\n\n  it \"la expresion f1 not True False (&&) == False debería tipar\" $ do\n    (f1 not True False (&&) == False) `shouldBe` True\n\n  it \"la expresion f1 head [2, 3] [4] (*) == 8 debería tipar\" $ do\n    (f1 head [2, 3] [4] (*) == 8) `shouldBe` True\n\n",
+      "default_content": "",
+      "layout": "input_right",
+      "hint": "Pensar que las siguientes expresiones deberían tipar:\n\n* `f1 succ 1 2 (+) == 5`\n* `f1 not True False (&&) == False`\n* `f1 head [2, 3] [4] (*) == 8`\n",
+      "extra": "f1 m x y z = z (m x) (m y)\n",
+      "extra_visible": false,
+      "expectations": [
+        {
+          "binding": "f1",
+          "inspection": "HasTypeSignature"
+        }
+      ]
+    },
+    {
+      "name": "tipos-04",
+      "type": "problem",
+      "description": "Escribir el tipo de la siguiente función:\n\n```Haskell\nf1 x y m = x . y. m\n```\n\n**Nota**: no definir la función, sólo escribir su tipo en la forma\n\n```Haskell\nf1 :: ....\n```\n",
+      "test": "describe \"tipos4\" $ do\n  it \"la expresion (f1 not not not) True debería tipar\" $ do\n    ((f1 not not not) True) `shouldBe` False\n\n  it \"la expresion f1 pred succ head debería tipar\" $ do\n    ((f1 pred succ head) [1..5]) `shouldBe` 1\n\n",
+      "default_content": "",
+      "layout": "input_right",
+      "hint": "Pensar que las siguientes expresiones deberían tipar:\n\n* `(f1 not not not) True`\n* `f1 pred succ head`\n",
+      "extra": "f1 x y m = x . y. m\n",
+      "extra_visible": false,
+      "expectations": [
+        {
+          "binding": "f1",
+          "inspection": "HasTypeSignature"
+        }
+      ]
+    },
+    {
+      "name": "tipos-05",
+      "type": "problem",
+      "description": "Escribir el tipo de la siguiente función:\n\n```Haskell\nf1 f x y  = f y x\n```\n\n**Nota**: no definir la función, sólo escribir su tipo en la forma\n\n```Haskell\nf1 :: ....\n```\n",
+      "test": "describe \"tipos5\" $ do\n  it \"la expresion f1 (+) 1 2 debería tipar\" $ do\n    (f1 (+) 1 2) `shouldBe` 3\n\n  it \"la expresion f1 (/) 2 3 debería tipar\" $ do\n    (f1 (/) 2 3) `shouldBe` 1.5\n\n  it \"la expresion f1 (&&) True False debería tipar\" $ do\n    (f1 (&&) True False) `shouldBe` False\n\n  it \"la expresion f1 (>) 2 5 debería tipar\" $ do\n    (f1 (>) 2 5) `shouldBe` True",
+      "default_content": "",
+      "layout": "input_right",
+      "hint": "Pensar que las siguientes expresiones deberían tipar:\n\n* `f1 (+) 1 2`\n* `f1 (/) 2 3`\n* `f1 (&&) True False`\n",
+      "extra": "f1 f x y  = f y x\n",
+      "extra_visible": false,
+      "expectations": [
+        {
+          "binding": "f1",
+          "inspection": "HasTypeSignature"
+        }
+      ]
+    },
+    {
+      "name": "tipos-06",
+      "type": "problem",
+      "description": "Escribir el tipo de la siguiente función:\n\n```Haskell\nf1 (x, y) f m = (f x (fst m), f y (snd m))\n```\n\n**Nota**: no definir la función, sólo escribir su tipo en la forma\n\n```Haskell\nf1 :: ....\n```\n",
+      "test": "describe \"tipos6\" $ do\n  it \"la expresion f1 (2, 3) (*) (4, 5) debería tipar\" $ do\n    (f1 (2, 3) (*) (4, 5)) `shouldBe` (8, 15)\n\n  it \"la expresion f1 ([], []) (++) ([], []) debería tipar\" $ do\n    (f1 ([], []) (++) ([], [])) `shouldBe` ([], [])\n\n",
+      "default_content": "",
+      "layout": "input_right",
+      "hint": "Pensar que las siguientes expresiones deberían tipar:\n\n* `f1 (2, 3) (*) (4, 5)`\n* `f1 ([], []) (++) ([], [])`\n",
+      "extra": "f1 (x, y) f m = (f x (fst m), f y (snd m))\n",
+      "extra_visible": false,
+      "expectations": [
+        {
+          "binding": "f1",
+          "inspection": "HasTypeSignature"
+        }
+      ]
+    },
+    {
+      "name": "tipos-07",
+      "type": "problem",
+      "description": "Escribir el tipo de la siguiente función:\n\n```Haskell\nf1 f = head.filter f\n```\n\n**Nota**: no definir la función, sólo escribir su tipo en la forma\n\n```Haskell\nf1 :: ....\n```\n",
+      "test": "describe \"tipos7\" $ do\n  it \"la expresion f1 even [1, 2, 3] debería tipar\" $ do\n     (f1 even [1, 2, 3]) `shouldBe` 2\n\n  it \"la expresion f1 (null) [\\\"Hola\\\", \\\"Mundo\\\", \\\"\\\"] debería tipar\" $ do\n     (f1 (null) [\"Hola\", \"Mundo\", \"\"]) `shouldBe` \"\"\n\n",
+      "default_content": "",
+      "layout": "input_right",
+      "hint": "Pensar que las siguientes expresiones deberían tipar:\n\n* `find even [1, 2, 3]`\n* `find (null) [\"Hola\", \"Mundo\", \"\"]`\n",
+      "extra": "f1 f = head.filter f\n",
+      "extra_visible": false,
+      "expectations": [
+        {
+          "binding": "f1",
+          "inspection": "HasTypeSignature"
+        }
+      ]
+    },
+    {
+      "name": "tipos-08",
+      "type": "problem",
+      "description": "Escribir el tipo de la siguiente función:\n\n```Haskell\nf1 f x m = (f m).x\n```\n\n**Nota**: no definir la función, sólo escribir su tipo en la forma\n\n```Haskell\nf1 :: ....\n```\n",
+      "test": "describe \"tipos8\" $ do\n  it \"la expresion f1 (+) (+1) 1 2 debería tipar\" $ do\n    (f1 (+) (+1) 1 2) `shouldBe` 4\n\n  it \"la expresion f1 (++)  (:[]) [2] 3 debería tipar\" $ do\n    (f1 (++)  (:[]) [2] 3) `shouldBe` [2,3]\n\n",
+      "default_content": "",
+      "layout": "input_right",
+      "hint": "Pensar que las siguientes expresiones deberían tipar:\n\n* `f1 (+) (+1) 1 2`\n* `f1 (++)  (:[]) [2] 3`\n",
+      "extra": "f1 f x m = (f m).x\n",
+      "extra_visible": false,
+      "expectations": [
+        {
+          "binding": "f1",
+          "inspection": "HasTypeSignature"
+        }
+      ]
+    },
+    {
+      "name": "tipos-09 (remix)",
+      "type": "problem",
+      "description": "Escribir el tipo de la siguiente función:\n\n```Haskell\nf1 x y = x\n```\n\n**Nota**: no definir la función, sólo escribir su tipo en la forma\n\n```Haskell\nf1 :: ....\n```\n",
+      "test": "describe \"tipos9\" $ do\n  it \"la expresion f1 1 debería tipar\" $ do\n    (f1 1 2) `shouldBe` 1\n\n  it \"la expresion f1 [] debería tipar\" $ do\n    (f1 [] 2) `shouldBe` []\n\n",
+      "default_content": "",
+      "layout": "input_right",
+      "hint": "Pensar que las siguientes expresiones deberían tipar:\n\n* `f1 1`\n* `f1 []`\n",
+      "extra": "f1 x y = x\n",
+      "corollary": "Bueno, si estás muy atento, notarás que hicimos trampa: este ejercicio ya lo hiciste antes. Pero nunca está de mas repasar  :innocent: \n\nAh, algo más: esta función ya existe en Haskell, es la función `const`",
+      "extra_visible": false,
+      "expectations": [
+        {
+          "binding": "f1",
+          "inspection": "HasTypeSignature"
+        }
+      ]
+    },
+    {
+      "name": "tipos-10",
+      "type": "problem",
+      "description": "Escribir el tipo de la siguiente función:\n\n```Haskell\nf1 a1 a2 a3 = a1 a3 == a2 a3\n```\n\n**Nota**: no definir la función, sólo escribir su tipo en la forma\n\n```Haskell\nf1 :: ....\n```\n",
+      "test": "describe \"tipos10\" $ do\n  it \"la expresion f1 (:\\\"a\\\") (:\\\"b\\\") 'a' debería tipar\" $ do\n    f1 (:\"a\") (:\"b\") 'a' `shouldBe` False\n\n  it \"la expresion f1 (+1) (*2) 4 debería tipar\" $ do\n    f1 (+1) (*2) 4 `shouldBe` False\n\n",
+      "default_content": "",
+      "layout": "input_right",
+      "hint": "Pensar que las siguientes expresiones deberían tipar:\n\n* `f1 (:\"a\") (:\"b\") a`\n* `f1 (+1) (*2) 4`\n",
+      "extra": "f1 a1 a2 a3 = a1 a3 == a2 a3\n",
+      "extra_visible": false,
+      "expectations": [
+        {
+          "binding": "f1",
+          "inspection": "HasTypeSignature"
+        }
+      ]
+    },
+    {
+      "name": "tipos-11",
+      "type": "problem",
+      "description": "Escribir el tipo de la siguiente función:\n\n```Haskell\nf1 a1 a2 a3 = a1 (a3 + 1) == a2 (a3 + 1)\n```\n\n**Nota**: no definir la función, sólo escribir su tipo en la forma\n\n```Haskell\nf1 :: ....\n```\n",
+      "test": "describe \"tipos11\" $ do\n  it \"la expresion f1 (==0) (>0) 4 debería tipar\" $ do\n     (f1 (==0) (>0) 4) `shouldBe` False\n\n",
+      "default_content": "",
+      "layout": "input_right",
+      "hint": "Pensar que las siguientes expresiones deberían tipar:\n\n* `f1 (==0) (>0) 4`\n",
+      "extra": "f1 a1 a2 a3 = a1 (a3 + 1) == a2 (a3 + 1)\n",
+      "extra_visible": false,
+      "expectations": [
+        {
+          "binding": "f1",
+          "inspection": "HasTypeSignature"
+        }
+      ]
+    },
+    {
+      "name": "tipos-12",
+      "type": "problem",
+      "description": "Escribir el tipo de la siguiente función:\n\n```Haskell\nf1 x y c | c x = y\n         | otherwise = x\n```\n\n**Nota**: no definir la función, sólo escribir su tipo en la forma\n\n```Haskell\nf1 :: ....\n```\n",
+      "test": "describe \"tipos12\" $ do\n  it \"la expresion f1 2 2 even debería tipar\" $ do\n    (f1 2 2 even) `shouldBe` 2\n\n  it \"la expresion f1 [] [2] debería tipar\" $ do\n    (f1 [] [2] null) `shouldBe` [2]\n\n",
+      "default_content": "",
+      "layout": "input_right",
+      "hint": "Pensar que las siguientes expresiones deberían tipar:\n\n* `f1 2 2 even`\n* `f1 [] [2]`\n",
+      "extra": "\nf1 x y c | c x = y\n         | otherwise = x\n\n",
+      "extra_visible": false,
+      "expectations": [
+        {
+          "binding": "f1",
+          "inspection": "HasTypeSignature"
+        }
+      ]
+    },
+    {
+      "name": "tipos-13",
+      "type": "problem",
+      "description": "Escribir el tipo de la siguiente función:\n\n```Haskell\nf1 x m = ((>0).m) x\n```\n\n**Nota**: no definir la función, sólo escribir su tipo en la forma\n\n```Haskell\nf1 :: ....\n```\n",
+      "test": "describe \"tipos13\" $ do\n  it \"la expresion f1 2 (+1) debería tipar\" $ do\n    (f1 2 (+1)) `shouldBe` True\n\n  it \"la expresion f1 [2, 3] length debería tipar\" $ do\n    (f1 [2, 3] length) `shouldBe` True\n\n  it \"la expresion f1 \\\"a\\\" length debería tipar\" $ do\n    (f1 \"a\" length) `shouldBe` True",
+      "default_content": "",
+      "layout": "input_right",
+      "hint": "Pensar que las siguientes expresiones deberían tipar:\n\n* `f1 2 (+1)`\n* `f1 [2, 3] length`\n* `f1 \"a\" length`\n",
+      "extra": "\nf1 x m = ((>0).m) x\n",
+      "extra_visible": false,
+      "expectations": [
+        {
+          "binding": "f1",
+          "inspection": "HasTypeSignature"
+        }
+      ]
+    },
+    {
+      "name": "tipos-14",
+      "type": "problem",
+      "description": "Escribir el tipo de la siguiente función:\n\n```Haskell\nf1 x y f  =  f x > f y\n```\n\n**Nota**: no definir la función, sólo escribir su tipo en la forma\n\n```Haskell\nf1 :: ....\n```\n",
+      "test": "describe \"tipos14\" $ do\n  it \"la expresion f1 2 3 succ debería tipar\" $ do\n    (f1 2 3 succ) `shouldBe` False\n\n  it \"la expresion f1 \\\"hola\\\" \\\"adios\\\" id debería tipar\" $ do\n    (f1 \"hola\" \"adios\" id) `shouldBe` True\n\n  it \"la expresion f1 \\\"hola\\\" \\\"adios\\\" length debería tipar\" $ do\n    (f1 \"hola\" \"adios\" length) `shouldBe` False\n\n  it \"la expresion f1 'a' 'b' id debería tipar\" $ do\n    (f1 'a' 'b' id) `shouldBe` False\n\n",
+      "default_content": "",
+      "layout": "input_right",
+      "hint": "Pensar que las siguientes expresiones deberían tipar:\n\n* `f1 2 3 succ`\n* `f1 \"hola\" \"adios\" id`\n* `f1 \"hola\" \"adios\" length`\n* `f1 'a' 'b' id`\n",
+      "extra": "\nf1 x y f  =  f x > f y\n",
+      "extra_visible": false,
+      "expectations": [
+        {
+          "binding": "f1",
+          "inspection": "HasTypeSignature"
+        }
+      ]
+    },
+    {
+      "name": "tipos-15",
+      "type": "problem",
+      "description": "Escribir el tipo de la siguiente función:\n\n```Haskell\nf1 x = \"¡\" ++ show x ++ \"!\"\n```\n\n**Nota**: no definir la función, sólo escribir su tipo en la forma\n\n```Haskell\nf1 :: ....\n```\n",
+      "test": "describe \"tipos15\" $ do\n  it \"la expresion f1 5 debería tipar\" $ do\n    (f1 5) `shouldBe` \"¡5!\"\n\n  it \"la expresion f1 \\\"alberto\\\" debería tipar\" $ do\n    (f1 \"alberto\") `shouldBe` (f1 \"alberto\")\n\n\n",
+      "default_content": "",
+      "layout": "input_right",
+      "hint": "Pensar que las siguientes expresiones deberían tipar:\n\n* `f1 5`\n* `f1 \"alberto\"`\n",
+      "extra": "\nf1 x = \"¡\" ++ show x ++ \"!\"\n",
+      "extra_visible": false,
+      "expectations": [
+        {
+          "binding": "f1",
+          "inspection": "HasTypeSignature"
+        }
+      ]
+    },
+    {
+      "name": "tipos-16",
+      "type": "problem",
+      "description": "Escribir el tipo de la siguiente función:\n\n```Haskell\nf1 f g = sum.map f.filter g\n```\n\n**Nota**: no definir la función, sólo escribir su tipo en la forma\n\n```Haskell\nf1 :: ....\n```\n",
+      "test": "describe \"tipos16\" $ do\n  it \"la expresion f1 (*2) (<0) [-2, -4, -6, 0, 2, 4, 7] debería tipar\" $ do\n    (f1 (*2) (<0) [-2, -4, -6, 0, 2, 4, 7]) `shouldBe` (-24)\n\n",
+      "default_content": "",
+      "layout": "input_right",
+      "hint": "Pensar que las siguientes expresiones deberían tipar:\n\n* `f1 (*2) (<0) [-2, -4, -6, 0, 2, 4, 7]`\n",
+      "extra": "\nf1 f g = sum.map f.filter g\n",
+      "extra_visible": false,
+      "expectations": [
+        {
+          "binding": "f1",
+          "inspection": "HasTypeSignature"
+        }
+      ]
+    },
+    {
+      "name": "tipos-17",
+      "type": "problem",
+      "description": "Escribir el tipo de la siguiente función:\n\n```Haskell\nfCondicional f1 f2 f3 x\n    | f1 x = f2 x\n    | otherwise = f3 x\n    where  transformarCond f1 f2 f3 l = map (fCondicional f1 f2 f3) l\n```\n\n**Nota**: no definir la función, sólo escribir su tipo en la forma\n\n```Haskell\nfCondicional :: ....\n```\n",
+      "test": "describe \"tipos17\" $ do\n  it \"la expresion fCondicional null head debería tipar\" $ do\n    (fCondicional even (+1) id 3) `shouldBe` 3\n\n  it \"la expresion fCondicional even succ succ 1 debería tipar\" $ do\n    (fCondicional even succ succ 1) `shouldBe` 2\n\n",
+      "default_content": "",
+      "layout": "input_right",
+      "hint": "Pongan especial interés en las variables de tipo (p.ej. la a en `a -> Bool`), dense cuenta cuáles tienen que ser la misma letra y en qué casos van letras distintas (la diferencia entre `a -> a` y `a -> b`).\n\nY pensar que las siguientes expresiones deberían tipar:\n\n* `fCondicional null head`\n* `fCondicional even succ succ 1`",
+      "extra": "fCondicional f1 f2 f3 x\n    | f1 x = f2 x\n    | otherwise = f3 x\n    where  transformarCond f1 f2 f3 l = map (fCondicional f1 f2 f3) l",
+      "extra_visible": true,
+      "expectations": [
+        {
+          "binding": "fCondicional",
+          "inspection": "HasTypeSignature"
+        }
+      ]
+    },
+    {
+      "name": "tipos-18 (triple punto)",
+      "type": "problem",
+      "description": "Escribir el tipo de la siguiente función:\n\n```Haskell\nf1 = (.)(.)(.)\n```\n\n\nÉsta es una función dífícil. Si no sale, no te hagas drama, te la dejamos como simple desafío :smile:",
+      "test": "describe \"tipos_TriplePunto\" $ do\n  it \"la expresion f1 (+1) (*) debería tipar\" $ do\n    (f1 (+1) (*)) 3 4 `shouldBe` 13\n\n  it \"la expresion f1 length take debería tipar\" $ do\n    (f1 length take) 3 \"hola\" `shouldBe` 3",
+      "default_content": "",
+      "layout": "input_right",
+      "hint": "Acordate que la función composición recibe dos funciones como parámetros y devuelve una nueva función.\n\n```\n(.) :: (b -> c) -> (a -> b) -> (a -> c)\n```\n\nAcordate también que las función de haskell están currificadas, por ende toda función de `N` parámetros a la que le paso 1 parámetro devuelve una nueva función que espera `N-1` parámetros hasta que sea aplicada totalmente. Entonces, también podemos ver al tipo de la función composición de esta forma:\n\n```\n(.) :: (b -> c) -> ((a -> b) -> (a -> c))\n```\n",
+      "extra": "f1 = (.)(.)(.)\n",
+      "corollary": "Fácil ¿verdad o todavía no lo terminaste de entender bien?\n\nRepasemos la composición matemática\n\n```haskell\n(fog)(x) = f(g(x))\n```\n\nViendo esto, podemos deducir el tipo de la composión.\n\n```haskell\n(.) :: (b->c)->(a->b)->(a->c)\n       \\____/  \\____/  \\____/\n         |       |       |\n         f       g      fog\n```\n\n\n\nOk, pero nosotros le estamos pasando a la composición la función composisión como primer parámetro y como segundo parámentro!\n\n¡Genial! Para seguir te conviene leer (si es que ya no lo hiciste) la ayuda de esta solución. Dale que te espero, te juro que no me voy a ningún lado :stuck_out_tongue:\n\nSi la función f y la función g son la composición reemplazemos...\n\n```haskell\n((l->m)->((k->l)->(k->m)))->((i->j)->((h->i)->(h->j)))->((i->j)->((k->l)->(k->m)))\n \\____/  \\______________/    \\____/  \\______________/    \\____/  \\______________/\n   |            |              |            |              |            |\n(  b    ->      c        )->(  a    ->      b        )->(  a   ->       c        )\n\\________________________/->\\________________________/  \\________________________/\n            |                           |                            |\n           (.)                         (.)                       (.)(.)(.)\n```\n\nPodemos notar que tenemos dos veces algo de tipo `b`, pero usamos letras distintas.\n\nSi observamos mejor, podemos notar que el tipo `(h->i) -> (h->j)` es un tipo más particular que `(l->m)`...\n\nEntonces reemplacémoslo: \n\n```haskell\n  l = (h->i)\n  m = (h->j)\n\n(((h->i)->(h->j))->((k->(h->i))->(k->(h->j))))->((i->j)->((h->i)->(h->j)))->((i->j)->((k->(h->i))->(k->(h->j))))\n  \\____/  \\____/        \\____/       \\____/               \\____/  \\____/                  \\____/       \\____/\n    |       |             |            |                    |       |                       |            |\n((  l   ->  m   )->((k -> l   )->(k -> m   )))->((i->j)->(  l   ->  m   ))->((i->j)->((k -> l   )->(k -> m   )))\n \\______________/  \\________________________/    \\____/  \\______________/    \\____/  \\________________________/\n        |                      |                   |            |              |                 |\n(       b        ->            c             )->(  a   ->       b        )->(  a   ->            c             )\n\\____________________________________________/->\\________________________/  \\__________________________________/\n                      |                                     |                                |\n                     (.)                                   (.)                           (.)(.)(.)\n            \n```\n\nDe esta manera es como llegamos a la conclusión que el tipo de `(.)(.)(.)` es:\n\n```\n(.)(.)(.) :: (i -> j) -> ((k -> (h -> i)) -> (k -> (h -> j)))\n```\n\nY sacando paréntesis que realmente son innecesarios nos queda:\n\n```\n(.)(.)(.) :: (i -> j) -> (k -> h -> i) -> k -> h -> j  \n```\n\nEntender bien los tipos de datos y poder hacer estas deducciones es un buen ejercicio para saber si venimos entendiendo o no, además de divertido, obviamente :smile:\n",
+      "extra_visible": false,
+      "expectations": [
+        {
+          "binding": "f1",
+          "inspection": "HasTypeSignature"
+        }
+      ]
+    }
+  ]
+}
