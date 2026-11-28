@@ -10,8 +10,7 @@ const Editor = () =>{
 
   const [fullscreen, setFullscreen] = useState<boolean>(false);
 
-  // any deberia ser IStandaloneCodeEditor pero no puedo importarlo
-  const editorRef = useRef<any>(null); 
+  const editorRef = useRef<Parameters<OnMount>[0] | null>(null);
 
   const handleEditorMount: OnMount = (editor) => {
     editorRef.current = editor;

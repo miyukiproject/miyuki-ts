@@ -5,6 +5,18 @@ module.exports = {
   ],
   theme: {
     extend: {
+      typography: ({ theme }) => ({
+        DEFAULT: {
+          css: {
+            a: {
+              color: theme("colors.mumuki-skyblue"),
+              fontWeight: "inherit",
+              textDecoration: "none",
+              "&:hover": { textDecoration: "underline" },
+            },
+          },
+        },
+      }),
       fontFamily: {
         lato: ['Lato', 'sans-serif'],
       },
@@ -26,5 +38,5 @@ module.exports = {
       }
     },
   },
-  plugins: [],
+  plugins: [require("@tailwindcss/typography")],
 }
