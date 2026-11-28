@@ -3,13 +3,12 @@ import {
   MulangAdapter,
   Tester,
   Interpreter,
-  TestReport,
   AnalysisResult,
 } from "yukigo";
-import { AST, Expression, YukigoParser } from "yukigo-ast";
+import { AST, YukigoParser } from "yukigo-ast";
 import { YukigoHaskellParser } from "yukigo-haskell-parser";
 import { InterpreterConfig } from "yukigo/dist/interpreter/components/RuntimeContext";
-import { useCallback, useMemo, useState } from "react";
+import { useCallback, useState } from "react";
 
 export const interpreterConfig: InterpreterConfig = {
   lazyLoading: true,
@@ -18,15 +17,13 @@ export const interpreterConfig: InterpreterConfig = {
   outputMode: "first",
 };
 
-export const resultStatus = (reports: TestReport[]) =>
-  reports.every((res) => res.status === "passed")
-    ? "passed"
-    : reports.every((res) => res.status === "error")
-      ? "error"
-      : "failed";
-
 export const useYukigo = () => {
   const [parser, setParser] = useState<YukigoParser>(new YukigoHaskellParser());
+
+  const studentCode = useCallback((code: string, extra: string): string =>
+      extra ? extra.concat("\n", code) : code,
+    [],
+  );
 
   const evaluate = useCallback((code: string, extra: string, command: string) => {
       const ast = parser.parse(studentCode(code, extra));
@@ -53,10 +50,6 @@ export const useYukigo = () => {
         [];
       return analyzer.analyze(ast, translatedExpectations);
     },
-    [],
-  );
-  const studentCode = useCallback((code: string, extra: string): string =>
-      extra ? extra.concat("\n", code) : code,
     [],
   );
 

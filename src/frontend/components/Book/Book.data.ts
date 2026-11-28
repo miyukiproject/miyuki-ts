@@ -1,5 +1,6 @@
 //TODO: mover esto a modelos, ver como integrar con los modelos que existen
 export type Book = {
+  id: number
   name: string,
   description: string,
   chapters: Chapter[]
@@ -15,6 +16,7 @@ export type Chapter = {
 
 //TODO mover a un json?
 export const pdep: Book = {
+  id: 1,
   name: "Paradigmas de programación",
   description:
     "¿Creías que había una única forma de programar? En este recorrido estudiaremos algunas de ellas. ¡Vamos!",

@@ -1,0 +1,204 @@
+{
+  "name": "Expresiones Lambda",
+  "description": "¡Qué bueno que llegaste! Justo andabamos con un problema y necesitábamos una mano. \n\nTenemos que convertir una lista de strings en un sólo string, usando un _separador_.  Algo así: \n\n```haskell\nム juntarStrings \" \" [\"hola\",\"todo\", \"el\", \"mundo\"]\n\"hola todo el mundo\"\n\nム juntarStrings \",\" [\"soy\", \"el\", \"dr\", \"nick\"]\n\"soy,el,dr,nick\"\n```\n\nCreemos recordar que vos ya hiciste algo parecido algunas lecciones antes, ¿no? ¡Acompañamos entonces!",
+  "authors": ".",
+  "corollary": "Si usamos adecuadamente orden superior, aplicación parcial y composición, las expresiones lambda no son algo que usemos todos los días. \n\nSin embargo, a veces nos pueden sacar de apuros, y evitar definir funciones que no vamos a volver a utilizar.",
+  "expectations": [],
+  "exercises": [
+    {
+      "name": "juntarStrings",
+      "type": "problem",
+      "description": "Primero, lo primero: hagamos que `juntarStrings` ande. \n\n```haskell\nム juntarStrings \" \" [\"hola\",\"todo\", \"el\", \"mundo\"]\n\"hola todo el mundo\"\n\nム juntarStrings \",\" [\"soy\", \"el\", \"dr\", \"nick\"]\n\"soy,el,dr,nick\"\n```\n\n> Escribí la función `juntarStrings`. Resolvelo usando `foldl1`",
+      "test": "it \"juntarStrings \\\" \\\" [\\\"hola\\\", \\\"mundo\\\"] == \\\"hola mundo\\\"\" $ do \n    juntarStrings \" \" [\"hola\", \"mundo\"] `shouldBe` \"hola mundo\"\n\nit \"juntarStrings \\\",\\\" [\\\"hola\\\", \\\"hola\\\", \\\"mundo\\\"] == \\\"hola,hola,mundo\\\"\" $ do \n    juntarStrings \",\" [\"hola\", \"hola\", \"mundo\"] `shouldBe` \"hola,hola,mundo\"\n\n\nit \"juntarStrings \\\",\\\" [\\\"hola\\\"] == \\\"hola\\\"\" $ do \n    juntarStrings \",\" [\"hola\"] `shouldBe` \"hola\"\n",
+      "default_content": "",
+      "layout": "input_right",
+      "hint": "Tip: esta función es una generalización de otra que ya escribimos antes: `csv`, en la lección sobre listas. ",
+      "corollary": "¿Fácil no?\n\nEl problema es que como la función que le pasamos al fold es compleja, la aplicación parcial no es suficiente, y necesitamos definir una función auxiliar. \n\nAlgo así:\n\n```haskell\njuntarStrings separador = foldl1 (juntarDosStringsCon separador)\n\njuntarDosStringsCon separador s1 s2 = s1 ++ separador ++ s2\n```\n\n¿Era realmente necesario definir una función auxiliar? _Veamos.._",
+      "extra_visible": false,
+      "expectations": [
+        {
+          "binding": "juntarStrings",
+          "inspection": "HasBinding"
+        },
+        {
+          "binding": "juntarStrings",
+          "inspection": "HasUsage:foldl1"
+        }
+      ]
+    },
+    {
+      "name": "Funciones anónimas",
+      "type": "playground",
+      "description": "Como vimos, para definir `juntarString` necesitamos una función auxiliar: `juntarDosStringsCon`.\n\n¿Tiene algo de malo de eso? Sólo una cosa: que es una función casi seguro nunca vamos a volver a usar. Estamos poniéndole un nombre a algo que realmente _no lo necesita_\n\nEntonces ahora queremos hacer lo mismo, pero sin definir una función auxiliar. O mejor dicho... _definirla sin tener que darle un nombre a esa función_.  La buena noticia es que ya existe, y se llama **función anónima**.\n\n```haskell\nム \\x -> 2 * x + 3\n<function> -- es una función que duplica y suma 3\n\nム \\x y -> x && not y || y && not x \n<function> -- una función de dos parámetros\n```\n\n> ¡Probalo en la consola!",
+      "test": "",
+      "default_content": "",
+      "layout": "input_right",
+      "extra_visible": false,
+      "expectations": []
+    },
+    {
+      "name": "juntarStrings, revisado",
+      "type": "problem",
+      "description": "Las funciones anónimas son **expresiones** que podemos usar en cualquier lugar (y que tenga un tipo válido, claro :stuck_out_tongue: ), incluso en el cuerpo de otra función\n\nEjemplo: \n\n```haskell\ntodosDisiviblesPor4OPor100 = all (\\x -> divisiblePor 4 x || divisiblePor 100 x)\n```\n\nPor eso otro nombre que tienen es **expresión lambda**. \n\n> Veamos si queda claro: reescribí `juntarStrings`, esta vez usando una expresión lambda. ",
+      "test": "it \"juntarStrings \\\" \\\" [\\\"hola\\\", \\\"mundo\\\"] == \\\"hola mundo\\\"\" $ do \n    juntarStrings \" \" [\"hola\", \"mundo\"] `shouldBe` \"hola mundo\"\n\nit \"juntarStrings \\\",\\\" [\\\"hola\\\", \\\"hola\\\", \\\"mundo\\\"] == \\\"hola,hola,mundo\\\"\" $ do \n    juntarStrings \",\" [\"hola\", \"hola\", \"mundo\"] `shouldBe` \"hola,hola,mundo\"\n\n\nit \"juntarStrings \\\",\\\" [\\\"hola\\\"] == \\\"hola\\\"\" $ do \n    juntarStrings \",\" [\"hola\"] `shouldBe` \"hola\"\n",
+      "default_content": "",
+      "layout": "input_right",
+      "hint": "Te recordamos el código de `juntarStrings`: \n\n```haskell\njuntarStrings separador = foldl1 (juntarDosStringsCon separador)\n\njuntarDosStringsCon separador s1 s2 = s1 ++ separador ++ s2\n```\n",
+      "corollary": "Ah, ahora entendimos por qué lo de \"expresión\". Pero, ¿por qué lo de lambda? \n\nEso nos llevaría un poco más de tiempo de explicar. Te dejamos [un artículo en Wikipedia](https://es.wikipedia.org/wiki/Lambda_C%C3%A1lculo) para que investigues. ",
+      "extra_visible": false,
+      "expectations": [
+        {
+          "binding": "juntarStrings",
+          "inspection": "HasLambda"
+        },
+        {
+          "binding": "juntarStrings",
+          "inspection": "HasUsage:foldl1"
+        }
+      ]
+    },
+    {
+      "name": "intersectar",
+      "type": "problem",
+      "description": "Ahora te toca a vos: utilizando expresiones lambda, definí la función  `intersectar` , que dada 2 listas de elemento devuelve los elementos comunes a las 2 listas.\n\nEjemplo:\n\n```haskell\n> intersectar [1, 2, 3, 9] [4, 1, 3, 6]\n[1, 3]\n```\n",
+      "test": "describe \"intersectar\" $ do\n  it \"intersectar [1, 2, 3, 9] [4, 1, 3, 6] == [1, 3]\" $ do\n    intersectar [1, 2, 3, 9] [4, 1, 3, 6] `shouldBe` [1, 3]\n\n  it \"intersectar [1, 2, 3, 9] [] == []\" $ do\n    intersectar [1, 2, 3, 9] [] `shouldBe` []\n\n  it \"intersectar \\\"hola mundo\\\" \\\"hola\\\" == \\\"holao\\\"\" $ do\n    intersectar \"hola mundo\" \"hola\" `shouldBe` \"holao\"\n\n  it \"intersectar [] [4, 5] == []\" $ do\n    intersectar [] [4, 5] `shouldBe` []\n\n\n",
+      "default_content": "",
+      "layout": "input_right",
+      "hint": "Ayuda: Completar la siguiente definición de `intersectar`.\n\n```haskell\nintersectar l1 l2 = filter (\\x -> ...) l1\n```",
+      "extra_visible": false,
+      "expectations": [
+        {
+          "binding": "intersectar",
+          "inspection": "HasLambda"
+        },
+        {
+          "binding": "intersectar",
+          "inspection": "HasBinding"
+        }
+      ]
+    },
+    {
+      "name": "diferencia",
+      "type": "problem",
+      "description": "Definir la función `diferencia/2` que recibe dos listas y devuelve los elementos de la primera que no están en la segunda. Resolvendo empleando `filter` y expresiones lambda.\n\nEjemplo:\n\n```haskell\n> diferencia [1, 2, 3, 9] [1, 3]\n[2, 9]\n```\n\n",
+      "test": "describe \"diferencia\" $ do\n  it \"diferencia [1, 2, 3, 9] [1, 3] == [2, 9]\" $ do\n    diferencia [1, 2, 3, 9] [1, 3] `shouldBe` [2, 9]\n\n  it \"diferencia [1, 2, 3, 9] [] == [1, 2, 3, 9]\" $ do\n    diferencia [1, 2, 3, 9] [] `shouldBe` [1, 2, 3, 9]\n\n  it \"diferencia [] [] == []\" $ do\n    diferencia [] [] `shouldBe` ([] :: [Int])\n\n  it \"diferencia [4..7] [1..9] == []\" $ do\n    diferencia [4..7] [1..9] `shouldBe` []\n\n",
+      "default_content": "",
+      "layout": "input_right",
+      "hint": "Completar la siguiente definición de diferencia\n\n```haskell\ndiferencia l1 l2 = filter (\\x -> ...) l1\n```",
+      "extra_visible": false,
+      "expectations": [
+        {
+          "binding": "diferencia",
+          "inspection": "HasLambda"
+        },
+        {
+          "binding": "diferencia",
+          "inspection": "HasBinding"
+        },
+        {
+          "binding": "diferencia",
+          "inspection": "HasUsage:filter"
+        }
+      ]
+    },
+    {
+      "name": "No todo los que brilla...",
+      "type": "problem",
+      "description": "Ahora que tenemos un chiche nuevo, queremos usarlo para todo. Por ejemplo, si queremos usar al vuelo una función que calcule el triple, podríamos hacer algo así:\n\n```haskell\ntriplesDe = map (\\numero -> numero * 3)\n```\n\n¿No?\n\n**NO** :rage:\n\nY eso es porque no necesitamos una expresión lambda acá: simplemente podemos resolverlo usando aplicación parcial. \n\n> Veamos si queda claro, escribí la función `triplesDe` sin usar expresiones lambda.  \n",
+      "test": "it \"triplesDe [1, 2, 4] == [3, 6, 12]\" $ do \n    triplesDe [1, 2, 4] `shouldBe` [3, 6, 12]\n\nit \"triplesDe [2] == [6]\" $ do \n    triplesDe [2] `shouldBe` [6]\n",
+      "default_content": "",
+      "layout": "input_right",
+      "corollary": "Así que si en algún momento te decimos que usas una expresión lambda innecesaria, ¡ya sabés por qué es!",
+      "extra_visible": false,
+      "expectations": [
+        {
+          "binding": "triplesDe",
+          "inspection": "Not:HasLambda"
+        }
+      ]
+    },
+    {
+      "name": "hayAlgunMultiploDe",
+      "type": "problem",
+      "description": "Definí la función es `hayAlgunMultiploDe/2`, que recibe un número y una lista, y devuelve si es el numero es múltiplo de alguno de los elementos de la lista. Ejemplo:\n\n```haskell\n> hayAlgunMultiploDe 3 [4, 5, 6]\nTrue\n\n> hayAlgunMultiploDe 2 [7, 9, 67]\nFalse\n```\n\nResolvelo utilizando orden superior y lambdas. No definir funciones auxiliares",
+      "test": "describe \"hayAlgunMultiploDe\" $ do\n  it \"hayAlgunMultiploDe 3 [4, 5, 6] == True\" $ do\n    hayAlgunMultiploDe 3 [4, 5, 6] `shouldBe` True\n\n  it \"hayAlgunMultiploDe 2 [7, 9, 67] == False\" $ do\n    hayAlgunMultiploDe 2 [7, 9, 67] `shouldBe` False\n\n  it \"hayAlgunMultiploDe 20 [7, 9, 67] == False\" $ do\n    hayAlgunMultiploDe 20 [7, 9, 67] `shouldBe` False\n\n  it \"hayAlgunMultiploDe 3 [7, 9, 67] == True\" $ do\n    hayAlgunMultiploDe 3 [7, 9, 67] `shouldBe` True\n",
+      "default_content": "",
+      "layout": "input_right",
+      "hint": "Completar la siguiente definición de `hayAlgunMultiploDe`\n\n```Haskell\nhayAlgunMultiploDe n = any (\\x -> ...)\n```",
+      "extra_visible": false,
+      "expectations": [
+        {
+          "binding": "hayAlgunMultiploDe",
+          "inspection": "HasLambda"
+        },
+        {
+          "binding": "hayAlgunMultiploDe",
+          "inspection": "HasBinding"
+        },
+        {
+          "binding": "hayAlgunMultiploDe",
+          "inspection": "HasUsage:any"
+        }
+      ]
+    },
+    {
+      "name": "totalKilosProductos",
+      "type": "problem",
+      "description": "En un local de frutas y verduras se modela el total en kilos de cada uno de los productos que llegan para vender, mediante una lista de pares `(tipoFruta, kilosVendidos)`.\n\nDefinir la función `totalKilosProductos`, que dada una lista como la anterior, devuelve la cantidad total de kilos de productos. Ejemplo:\n\n```haskell\nproductos = [(\"manzana\", 50), (\"banana\", 30), (\"naranja\", 40), (\"papa\", 40), (\"tomate\", 25)]\n\nMain> totalKilosProductos productos\n185\n```\n\n**Nota**: Resolverlo empleando lambdas y **la función foldl**, y escribir su tipo.\n\n\n",
+      "test": "describe \"totalKilosProductos\" $ do\n  let productos = [(\"manzana\", 50), (\"banana\", 30), (\"naranja\", 40), (\"papa\", 40), (\"tomate\", 25)]\n\n  it \"totalKilosProductos productos == 185\" $ do\n    totalKilosProductos productos `shouldBe` 185\n\n  it \"totalKilosProductos [] == 0\" $ do\n    totalKilosProductos [] `shouldBe` 0\n\n  it \"totalKilosProductos [(\\\"melon\\\", 10)] == 10\" $ do\n    totalKilosProductos [(\"melon\", 10)] `shouldBe` 10\n\n  it \"totalKilosProductos [(\\\"melon\\\", 2), (\\\"sandia\\\", 20)] == 22\" $ do\n    totalKilosProductos [(\"melon\", 2), (\"sandia\", 20)] `shouldBe` 22\n",
+      "default_content": "",
+      "layout": "input_right",
+      "hint": "Pensá que a esta función la podés definir de la siguiente forma:\n\n```haskell\ntotalKilosProductos =  sum.map snd\n```\n\nY también sabemos que `sum`se puede definir mediante `foldl`:\n\n\n```haskell\ntotalKilosProductos =  foldl (+) 0.map snd\n```\n\n",
+      "extra_visible": false,
+      "expectations": [
+        {
+          "binding": "totalKilosProductos",
+          "inspection": "HasLambda"
+        },
+        {
+          "binding": "totalKilosProductos",
+          "inspection": "HasBinding"
+        },
+        {
+          "binding": "totalKilosProductos",
+          "inspection": "HasUsage:foldl"
+        },
+        {
+          "binding": "totalKilosProductos",
+          "inspection": "HasTypeSignature"
+        },
+        {
+          "binding": "totalKilosProductos",
+          "inspection": "Not:HasUsage:map"
+        }
+      ]
+    },
+    {
+      "name": "totalKilosProductos, de nuevo",
+      "type": "problem",
+      "description": "Hagamos de nuevo la función anterior, pero esta vez empleando expresiones lambda, **la función map**, y **sin usar** `snd`.\n\n```haskell\nproductos = [(\"manzana\", 50), (\"banana\", 30), (\"naranja\", 40), (\"papa\", 40), (\"tomate\", 25)]\n\nMain> totalKilosProductos productos\n185\n```\n\n\n\n",
+      "test": "describe \"totalKilosProductos\" $ do\n  let productos = [(\"manzana\", 50), (\"banana\", 30), (\"naranja\", 40), (\"papa\", 40), (\"tomate\", 25)]\n\n  it \"totalKilosProductos productos == 185\" $ do\n    totalKilosProductos productos `shouldBe` 185\n\n  it \"totalKilosProductos [] == 0\" $ do\n    totalKilosProductos [] `shouldBe` 0\n\n  it \"totalKilosProductos [(\\\"melon\\\", 10)] == 10\" $ do\n    totalKilosProductos [(\"melon\", 10)] `shouldBe` 10\n\n  it \"totalKilosProductos [(\\\"melon\\\", 2), (\\\"sandia\\\", 20)] == 22\" $ do\n    totalKilosProductos [(\"melon\", 2), (\"sandia\", 20)] `shouldBe` 22\n",
+      "default_content": "",
+      "layout": "input_right",
+      "extra_visible": false,
+      "expectations": [
+        {
+          "binding": "totalKilosProductos",
+          "inspection": "HasLambda"
+        },
+        {
+          "binding": "totalKilosProductos",
+          "inspection": "HasBinding"
+        },
+        {
+          "binding": "totalKilosProductos",
+          "inspection": "HasUsage:map"
+        },
+        {
+          "binding": "totalKilosProductos",
+          "inspection": "Not:HasUsage:snd"
+        }
+      ]
+    }
+  ]
+}

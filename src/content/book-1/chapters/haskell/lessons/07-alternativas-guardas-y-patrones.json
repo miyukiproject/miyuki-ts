@@ -1,0 +1,277 @@
+{
+  "name": "Alternativas: Guardas y Patrones",
+  "description": "Hasta ahora vimos los elementos básicos del paradigma funcional y del lenguaje Haskell:\n\n* Qué son las variables, valores y funciones\n* Cómo a partir de varias funciones componerlas para crear nuevas.\n* Que las funciones pueden ser aplicadas parcialmente\n* Que las funciones son valores y eso nos permite definir funciones de orden superior, que tomen o devuelvan funciones\n* Y tipos de datos, hasta en la sopa :tired_face:\n\nHasta ahora pudimos avanzar sin tener que escribir código condicional. Si bien en funcional podemos esquivarlo mucho más que en otros paradigmas, hay veces en las que no podremos evitarlo.  \n\nEn esta lección, entonces, veremos las **funciones partidas** y el **pattern matching** (_encaje de patrones_), que nos permitirán resolver más problemas.\n\n\n¡Allá vamos!",
+  "authors": "Franco Bulgarelli, Gustavo Crespi",
+  "corollary": "¡Genial! Ahora ya sabés cómo definir funciones partidas: ya sea definiendo cada camino con condiciones, mediante **guardas**, o bien con chequeo de la estructura o valores definidos, mediante **Pattern Matching**.\n\nTambién hemos conocido las **tuplas**, como datos compuestos, que utilizamos como una unidad mientras no necesitemos conocer sus componentes; si los necesitamos, la podemos desglosar con el uso de Pattern Matching.",
+  "expectations": [],
+  "exercises": [
+    {
+      "name": "Guardas: Básico",
+      "type": "problem",
+      "description": "Pensemos por un momento en la función `valorAbsoluto`. Esta conocida función está definida en notación matemática de la siguiente forma:\n\n![Modulo](http://uqbar-wiki.org/images/f/f7/Modulo.gif)\n\nEs decir, la **imagen** (lo que retorna la función) se calcula diferente según cuales sean sus parámetros.\n\n¿Cuál sería el equivalente en Haskell?\n\n```haskell\nvalorAbsoluto x  | x >= 0 = x\n                 | x < 0 = -x\n```\n\n¡No es taaan distinto!, pero tomémonos un tiempo para ver las diferencias y similitudes.\n\nComo siempre empezamos con el nombre de la función seguido de los parámetros, eso no cambió, luego cada \"definición\" de la función empieza con el caracter _pipe_ '|', seguido de la condición que tiene que cumplirse y después a que es igual en tal caso. \n\n> ¡Ahora intentalo vos!:\n> \n> Definí la función `minimoEntre` que dado dos números devuelve el menor de ellos. (En caso de ser iguales devuelve cualquiera de los dos, pero lo importante es que devuelva alguno).\n\n",
+      "test": "it \"minimoEntre 4 y 8 es 4\" $ do\n    minimoEntre 4 8 `shouldBe` 4\n\nit \"minimoEntre 6 y 2 es 2\" $ do\n    minimoEntre 6 2 `shouldBe` 2\n\nit \"minimoEntre 5 y 5 es 5\" $ do\n    minimoEntre 5 5 `shouldBe` 5",
+      "default_content": "",
+      "layout": "input_right",
+      "corollary": ":thumbsup: ¡Ya escribiste tu primera función partida!. \n\nY para ello, utilizamos  **guardas** : una forma de escribir funciones por partes, utilizando el _pipe_, en la que el cálculo de retorno será diferente según una condición sobre los parámetros. \n\n\n\nContinuemos.",
+      "extra_visible": false,
+      "expectations": [
+        {
+          "binding": "minimoEntre",
+          "inspection": "HasBinding"
+        },
+        {
+          "binding": "minimoEntre",
+          "inspection": "HasGuards"
+        }
+      ]
+    },
+    {
+      "name": "Otherwise",
+      "type": "problem",
+      "description": "Ahora supongamos que queremos definir una función que nos indica según una edad, la cantidad de horas de sueño recomendable, que la describiremos (arbitrariamente) de la siguiente forma:\n\n* Para menores de 5 -> 11 horas\n* Para mayores de 30 -> 7 horas\n* Para cualquier otra edad -> 8 horas\n\nEsto lo podemos escribir de la siguiente forma:\n\n```\nhorasSuennoRecomendadoEnEdad x  | x < 5 = 11\n                                | x > 30 = 7\n                                | otherwise = 8\n```\n\nAsí entonces, utilizaremos otherwise (que en español significa \"de otra manera\") cuando queramos definir a que equivale la función en el caso de que **no se cumplan ninguna de las anteriores condiciones**.\n\nEsta condición peculiar debe ser siempre la última. Si no, cosas terribles podrían suceder :disappointed_relieved:\n\n> Definí la función `cantidadDePochoclosParaMinutosDeCine`, que devuelve la cantidad de paquetes de pochoclos dada una cierta cantidad de minutos mirando una película en el cine :stuck_out_tongue: :\n>\n> *   Si la película dura menos de 40 minutos entonces se necesitan solo 2 paquetes,\n> *   si dura más de 200 minutos, alcanza con solo 10 paquetes,\n> *   en cualquier otro caso, la cantidad de paquetes se calcula como 1 paquete por cada 20 minutos de película. \n",
+      "test": "it \"cantidadDePochoclosParaMinutosDeCine 20 es 2\" $ do\n    cantidadDePochoclosParaMinutosDeCine 20 `shouldBe` 2\n\nit \"cantidadDePochoclosParaMinutosDeCine 60 es 3\" $ do\n    cantidadDePochoclosParaMinutosDeCine 60 `shouldBe` 3\n\nit \"cantidadDePochoclosParaMinutosDeCine 120 es 6\" $ do\n    cantidadDePochoclosParaMinutosDeCine 120 `shouldBe` 6\n    \nit \"cantidadDePochoclosParaMinutosDeCine 300 es 10\" $ do\n    cantidadDePochoclosParaMinutosDeCine 300 `shouldBe` 10",
+      "default_content": "",
+      "layout": "input_right",
+      "corollary": "Ahora te voy a contar un secreto, si probas en la consola escribir `otherwise` y le das enter, vas a ver que en realidad es una constante que es igual a ... `True`!\n\nPero ¿por qué?.\n\nEn las guardas, **cada condición se evalúa de arriba a hacia abajo**, y si se llega al `otherwise` significa que ninguna de las anteriores condiciones cumplió, entonces se debe ingresar en ella ¡y `True` es una condición que siempre cumple! :boom: _Mind Blown_\n\nPero por el bien de la [expresividad](http://uqbar-wiki.org/index.php?title=Expresividad), nunca escribas `True` donde se usa el `otherwise`, ni el `otherwise` donde se usa el `True`.\n\n",
+      "extra_visible": false,
+      "expectations": [
+        {
+          "binding": "cantidadDePochoclosParaMinutosDeCine",
+          "inspection": "HasBinding"
+        },
+        {
+          "binding": "cantidadDePochoclosParaMinutosDeCine",
+          "inspection": "HasGuards"
+        },
+        {
+          "binding": "cantidadDePochoclosParaMinutosDeCine",
+          "inspection": "Uses:otherwise"
+        }
+      ]
+    },
+    {
+      "name": "Orden de las Condiciones",
+      "type": "problem",
+      "description": "Al usar guardas las condiciones siempre son evaluadas **de arriba hacia abajo**, es decir que si no cumple la primera condición se fija con la siguiente y así sucesivamente.\n\nEjemplo:\n\n```\nfuncionInutil numero    | numero > 0 = 1\n                        | numero > 2 = 2\n                        | numero <= 0 = 3\n```\n\nLa función nunca entrará por la 2da segunda condición, es decir, nunca retornará 2, ya que si numero es mayor a 2 también lo será a 0 y cumplirá la primera condición retornando 1. \n\n¡El orden importa!. Deberemos tenerlo en cuenta al usar las guardas siempre que armemos condiciones que no son necesariamente excluyentes.\n\n\n> Definí la función `horasDuerme` que recibe una persona y retorna la cantidad de horas que duerme:\n>\n> * si la persona programa duerme 6 horas,\n> * si estudia ingeniería duerme 4 horas, \n> * no nos interesa evaluar otro caso.\n> \n> Asumir que las funciones `programa`, `estudiaIngenieria` ambas reciben una persona y ya están desarrolladas.\n> \n> Tener en cuenta también que estudiar ingeniería es más fuerte que programar, o sea la persona que hace ambas solo duerme 4 horas :stuck_out_tongue:. Está prohibido usar para resolver esto último el `&&`.",
+      "test": "it \"horasDuerme alguien no ingeniero si programador son 6\" $ do\n    horasDuerme (False, True) `shouldBe` 6\n\nit \"horasDuerme alguien ingeniero no programador son 4\" $ do\n    horasDuerme (True, False) `shouldBe` 4\n\nit \"horasDuerme alguien ingeniero y programador son 4\" $ do\n    horasDuerme (True, True) `shouldBe` 4\n\nit \"horasDuerme no ingeniero ni programador debe arrojar error\" $ do\n    Exception.evaluate (horasDuerme (False, False)) `shouldThrow` anyException\n",
+      "default_content": "",
+      "layout": "input_right",
+      "extra": "programa = snd\nestudiaIngenieria = fst\n",
+      "corollary": "###¡Genial!\n\nHasta ahora hicimos funciones que aceptan cualquier valor (mientras no tenga un error de tipos), por ejemplo, todos los número, todos los caracteres o todos los booleanos, todos los valores, etc.\n\nPero si te fijas bien en esta última función que definiste hay valores (alguien que no sea estudiante de ingeniería ni programe) para los cuales **no se cumpla ninguna de las condiciones definidas**.\n\nEstas funciones tienen un dominio acotado (más allá de los tipos de mis parámetros).\n\nPero también tenemos que tener en cuenta que si alguna vez evaluamos esta función con un valor para el que no está definida (alguien que no sea estudiante de ingeniería ni programe), Haskell nos maldecirá de la siguiente forma:\n\n`*** Exception: horasDuerme.hs: Non-exhaustive patterns in function horasDuerme`",
+      "extra_visible": false,
+      "expectations": [
+        {
+          "binding": "horasDuerme",
+          "inspection": "HasBinding"
+        },
+        {
+          "binding": "horasDuerme",
+          "inspection": "HasUsage:estudiaIngenieria"
+        },
+        {
+          "binding": "horasDuerme",
+          "inspection": "HasUsage:programa"
+        },
+        {
+          "binding": "horasDuerme",
+          "inspection": "Not:HasUsage:&&"
+        }
+      ]
+    },
+    {
+      "name": "No todo lo que brilla es Oro",
+      "type": "problem",
+      "description": "_Cuando te dan un martillo, todo parece ser un clavo._\n\nAhora se nos pide hacer una función que dada una edad diga si es una edad Adulta.\n\nCon lo que hemos aprendido de guardas estamos tentados a hacer lo siguiente:\n\n```haskell\nesEdadAdulta edad   | edad > 18 = True\n                    | otherwise = False\n```\n\n**PERO ESTO ESTÁ MAL**\n\n¿Por qué? Simple: ¡porque no las necesitamos! Ya vimos que podés definir esta función así:\n\n```haskell\nesEdadAdulta edad = edad > 18\n```\n\no incluso así:\n\n```haskell\nesEdadAdulta  =  (>18)\n```\n\n\n\n_José no usa las guardas innecesariamente, sé como José_\n\n> Definí la función `siempreDiceLaVerdad` que recibe una persona, una persona dice la verdad si es un chico o si es borracho.\n>\n> (suponer `esChico` y `esBorracho` ambas reciben una persona y ya están desarrolladas).",
+      "test": "it \"siempreDiceLaVerdad alguien no Borracho ni Chico es Falso\" $ do\n    (False, False) `shouldSatisfy` (not . siempreDiceLaVerdad)\n\nit \"siempreDiceLaVerdad alguien Borracho no Chico es Verdadero\" $ do\n    (True, False) `shouldSatisfy` siempreDiceLaVerdad\n\nit \"siempreDiceLaVerdad alguien Borracho y Chico es Verdadero\" $ do\n    (True, True) `shouldSatisfy` siempreDiceLaVerdad\n\nit \"siempreDiceLaVerdad alguien Chico no Borracho es Verdadero\" $ do\n    (False, True) `shouldSatisfy` siempreDiceLaVerdad\n",
+      "default_content": "",
+      "layout": "input_bottom",
+      "extra": "esChico = fst\nesBorracho = snd",
+      "corollary": "Así que ¡ya están avisados!, ahora cuando te miremos mal y te digamos que tu función: _tiene guardas innecesarias_ no digas que no te avisamos :stuck_out_tongue:.",
+      "extra_visible": false,
+      "expectations": [
+        {
+          "binding": "siempreDiceLaVerdad",
+          "inspection": "HasBinding"
+        },
+        {
+          "binding": "siempreDiceLaVerdad",
+          "inspection": "Not:HasGuards"
+        },
+        {
+          "binding": "siempreDiceLaVerdad",
+          "inspection": "HasUsage:esBorracho"
+        },
+        {
+          "binding": "siempreDiceLaVerdad",
+          "inspection": "HasUsage:esChico"
+        }
+      ]
+    },
+    {
+      "name": "Pattern Matching, Introducción",
+      "type": "playground",
+      "description": "_**Pattern Matching** consiste en especificar **patrones** que deben cumplir un cierto dato y luego si lo hace, deconstruir el dato de acuerdo a esos patrones._\n\n¿Patrones?, ¿Deconstruir dato?, ¿De qué me perdí? :anguished:\n\nOk, vamos despacio. Los patrones de los que hablamos son maneras de describir al valor que estamos manejando.\n\nLos patrones más básicos son los valores literales, como por ejemplo: `4`, `'a'` o `True`.\n \n¿Y para que sirven los patrones? Para _matchearlos_ (encajarlos, bueh) en **la cabecera** (lo que está a la izquierda del `=`) de una función: \n\n```haskell\nesVocalCerrada 'i' = True\nesVocalCerrada 'u' = True\nesVocalCerrada 'a' = False\nesVocalCerrada 'e' = False\nesVocalCerrada 'o' = False\n```\n\nEsto lo que significa es: si el `Char` que vino por parámetro es `'i'`, es una vocal cerrada, si es `'u'`, también, si es `'a'`, no, etc.  Es decir, estamos expresando la imagen de la función, caso por caso. \n\n> Veamos si queda claro: ya cargamos la función `esVocalCerrada` en la consola. Probá que sucede al aplicarla con vocales abiertas, cerradas y caracteres que no son vocales. \n\n\n\n\n\n",
+      "test": "",
+      "default_content": "",
+      "layout": "input_right",
+      "extra": "esVocalCerrada 'i' = True\nesVocalCerrada 'u' = True\nesVocalCerrada 'a' = False\nesVocalCerrada 'e' = False\nesVocalCerrada 'o' = False",
+      "extra_visible": false,
+      "expectations": []
+    },
+    {
+      "name": "Cuando los patrones no encajan",
+      "type": "problem",
+      "description": "Como habrás notado, cuando a una función definida con pattern matching la aplicamos con un valor no contemplado dentro de los patrones, se rompe. \n\nEntonces, ¿qué hacemos? ¿Llorar?\n\nSí, podría ser una opción, pero mejor especifiquemos un caso por defecto, que siempre va a encajar: \n\n```haskell\nesVocalCerrada 'i' = True\nesVocalCerrada 'u' = True\nesVocalCerrada 'a' = False\nesVocalCerrada 'e' = False\nesVocalCerrada 'o' = False\nesVocalCerrada otro =  False -- porque ni siquiera es una vocal\n```\n\n> Veamos si queda claro: declará una función `esCero` que diga si un número es cero. Hacerlo usando pattern matching. \n\n",
+      "test": "it \"esCero 0 == True\" $ do \n   esCero 0 `shouldBe` True\n   \nit \"esCero 43 == False\" $ do \n   esCero 43 `shouldBe` False\n   \nit \"esCero 343 == False\" $ do \n   esCero 343 `shouldBe` False\n \nit \"esCero 2.5 == False\" $ do \n   esCero 2.5 `shouldBe` False\n    ",
+      "default_content": "",
+      "layout": "input_right",
+      "hint": "Recordá que podemos usar pattern matching para todos los valores simples que vimos hasta ahora: números, letras, strings, booleanos. \n\nLa gran excepción son **las funciones: no se pueden \"patternmatchear\"**",
+      "corollary": "¿Cual será el tipo de la función que acabamos de definir?",
+      "extra_visible": false,
+      "expectations": [
+        {
+          "binding": "esCero",
+          "inspection": "Not:HasUsage:=="
+        },
+        {
+          "binding": "esCero",
+          "inspection": "Not:HasGuards"
+        }
+      ]
+    },
+    {
+      "name": "Variable Anónima",
+      "type": "problem",
+      "description": "Veamos con más detenimiento el ejemplo del ejercicio anterior:\n\n```haskell\nesVocalCerrada 'o' = True\nesVocalCerrada 'u' = True\nesVocalCerrada 'a' = False\nesVocalCerrada 'e' = False\nesVocalCerrada 'i' = False\nesVocalCerrada otro = False\n```\n\nNotemos que en la última linea el parámetro `otro` ni siquiera se utiliza en la definición, pero no podemos sacarlo ya que según la función lo recibe y lo utiliza para los otros casos.\n\nCuando necesitemos recibir un parámetro pero que no nos interesa conocer su valor para la definición de la función, vamos a utilizar lo que llamamos **variable anónima**:\n\n```haskell\n-- ..codigo anterior..\nesVocalCerrada _ = False\n```\n> Definí la función `estadoDeAnimo`, que recibe el nombre de un día de la semana, y si este es \"Viernes\", este devuelve (según una [conocida canción](https://es.wikipedia.org/wiki/Friday_I%27m_in_Love)) _\"¡Estoy enamorado!\"_, en cualquier otro caso devuelve \"Meh :S\".\n",
+      "test": "it \"estadoDeAnimo \\\"Viernes\\\" es \\\"¡Estoy enamorado!\\\"\" $ do\n    estadoDeAnimo \"Viernes\" `shouldBe` \"¡Estoy enamorado!\"\n\nit \"estadoDeAnimo \\\"Jueves\\\" es \\\"Meh :S\\\"\" $ do\n    estadoDeAnimo \"Jueves\" `shouldBe` \"Meh :S\"",
+      "default_content": "",
+      "layout": "input_right",
+      "hint": "Acordate de usar la **variable anónima** cuando el valor del parámetro no sea útil para la definición de la función.",
+      "corollary": "¿Fácil, no?\n\nLa variable anónima no tiene más secretos, solo una advertencia:\n\nSiempre va del lado de la izquierda del igual, es decir, va en reemplazo a un parametro, **NUNCA** del lado derecho. \n\nParece tonto, pero es un error de lo más cómun, y cada vez que ocurre, muere un gatito :crying_cat_face:",
+      "extra_visible": false,
+      "expectations": [
+        {
+          "binding": "estadoDeAnimo",
+          "inspection": "HasBinding"
+        },
+        {
+          "binding": "estadoDeAnimo",
+          "inspection": "Not:HasGuards"
+        },
+        {
+          "binding": "estadoDeAnimo",
+          "inspection": "HasAnonymousVariable"
+        }
+      ]
+    },
+    {
+      "name": "Pausa: Volvieron los tipos",
+      "type": "problem",
+      "description": "_¿Alguien puede pensar en los tipos?_\n\nTodo muy lindo, pero hasta ahora nunca dijimos cómo se tipan estas partidas mediante guardas o pattern matching. \n\nLa regla es simple: cada parte se tipa por separado, pero al final, el tipo de todas las partes debe ser el mismo. \n\nEjemplos que no funcionan: \n\n```haskell\nfuncionMala1 1 = 2\nfuncionMala1 2 = \"hola\"\n-- no tipa: una ecuación devuelve un número,\n--pero la otra, un String\n\nfuncionMala2 x | x > 0 = 2\n               | otherwise = \"hola\"\n-- no tipa, porque las guardas retornan tipos diferentes\n\nfuncionMala3 3     = 1\nfuncionMala3 True  = 2\n-- no tipa, porque la primera ecuación espera un número, \n-- pero la segunda un booleano\n```\n\nMás allá de eso, no hay nada nuevo: inferí el tipo de cada rama, y si coinciden todos, tenés el tipo de la función.\n\n> Veamos si se entiende: explicitá el tipo de `esVocalCerrada` (que ya la cargamos en el interprete por vos)",
+      "test": "it \"esVocalCerrada 'a' es True\" $ do \n  esVocalCerrada 'a' `shouldBe` False\n",
+      "default_content": "",
+      "layout": "input_right",
+      "hint": "`esVocalCerrada` estaba definida así: \n\n```haskell\nesVocalCerrada 'o' = True\nesVocalCerrada 'u' = True\nesVocalCerrada 'a' = False\nesVocalCerrada 'e' = False\nesVocalCerrada 'i' = False\nesVocalCerrada _ = False\n```",
+      "extra": "esVocalCerrada 'o' = True\nesVocalCerrada 'u' = True\nesVocalCerrada 'a' = False\nesVocalCerrada 'e' = False\nesVocalCerrada 'i' = False\nesVocalCerrada _ = False",
+      "corollary": "Y por si te quedan dudas: la variable anónima también está sujeta a estas reglas.\n\nNo importa que alguna ecuación de pattern matching tenga una variable anónima, aún así todos los tipos de los parámetros y de retorno de cada ecuación deben coincidir. \n\nPor ejemplo, esta funcion está mal tipada:\n\n```haskell\nfuncionMala4 :: a -> Int\nfuncionMala4 3  = 1\nfuncionMala4 _  = 2\n-- si bien la variable anónima no restringe el tipo,\n-- la primera ecuación sí lo hace\n```",
+      "extra_visible": false,
+      "expectations": [
+        {
+          "binding": "esVocalCerrada",
+          "inspection": "HasTypeSignature"
+        },
+        {
+          "binding": "esVocalCerrada",
+          "inspection": "Not:HasBinding"
+        }
+      ]
+    },
+    {
+      "name": "Puntos Para Setenta!",
+      "type": "problem",
+      "description": "¡Ahora te toca a vos!\n\nEn el conocido juego de [la escoba de 15](https://es.wikipedia.org/wiki/Escoba_del_15) tenemos que una forma de ganar puntos es mediante el criterio de \"setenta\" en el cual una carta tiene un valor especifico dependiendo su número:\n\n* El as (1) tienen 5.5 puntos\n* Las figuras (10, 11, 12) tienen 0.5 puntos\n* Todas las demás cartas tienen tantos puntos como su número.\n\nEscribí y explicitá el tipo de `puntosParaSetenta` la cual recibe el número de la carta y debe devolver la cantidad de puntos según el criterio anterior.\n\nAsumí que el parametro que recibe la función ya es un número de una carta válida.\n\n**¡No esta permitido usar guardas!**",
+      "test": "it \"puntosParaSetenta 12 es 0.5\" $ do\n    puntosParaSetenta 12 `shouldBe` 0.5\n\nit \"puntosParaSetenta 11 es 0.5\" $ do\n    puntosParaSetenta 11 `shouldBe` 0.5\n\nit \"puntosParaSetenta 10 es 0.5\" $ do\n    puntosParaSetenta 10 `shouldBe` 0.5\n\nit \"puntosParaSetenta 1 es 5.5\" $ do\n    puntosParaSetenta 1 `shouldBe` 5.5\n\nit \"puntosParaSetenta 6 es 6\" $ do\n    puntosParaSetenta 6 `shouldBe` 6\n\nit \"puntosParaSetenta 7 es 7\" $ do\n    puntosParaSetenta 7 `shouldBe` 7",
+      "default_content": "",
+      "layout": "input_right",
+      "corollary": ":clap::clap::clap:\n\nVimos lo básico de Pattern Matching, cuando veamos Tuplas retomaremos este tema, veremos otro patrón y entenderemos mejor esto de _deconstruir un dato_.",
+      "extra_visible": false,
+      "expectations": [
+        {
+          "binding": "puntosParaSetenta",
+          "inspection": "HasTypeSignature"
+        },
+        {
+          "binding": "puntosParaSetenta",
+          "inspection": "HasBinding"
+        },
+        {
+          "binding": "puntosParaSetenta",
+          "inspection": "Not:HasGuards"
+        }
+      ]
+    },
+    {
+      "name": "Tuplas",
+      "type": "playground",
+      "description": "Hasta ahora, usamos y abusamos de los números, strings, booleanos y funciones. ¿El paradigma funcional sólo sirve para eso?\n\nPor supuesto que no. Pero para empezar a hacer cosas más interesantes, vamos a necesitar agrupar valores simples para conformar estructuras más complejas. \n\nUna herramienta para hacer esto es la tupla: un valor _compuesto_, es decir, conformado por otros valores. \n\nLa tupla tiene una cantidad de _elementos_ fija, pero no necesariamente deben ser todos del mismo tipo.\n\nLas tuplas son escritas entre paréntesis y los valores que la componen están separados por comas, algunos ejemplos de tuplas son:\n\n* `(2, 4)`\n* `(\"Hector\", 24, 75)`\n\nLas cuales podrían representar por ejemplo, un punto en un espacio bi-dimensional y una persona con sus datos básicos respectivamente.\n\n> Veamos si se entiende: escribí algunas tuplas en la consola.\n>\n> Por ejemplo, una que te represente: nombre, edad, pelicula favorita. U otra que represente a la fecha más importante de tu vida: día, mes y año. \n",
+      "test": "",
+      "default_content": "",
+      "layout": "input_bottom",
+      "extra_visible": false,
+      "expectations": []
+    },
+    {
+      "name": "Tipando tuplas",
+      "type": "problem",
+      "description": "Otra cosa de las tuplas es que su tipo depende exclusivamente de la cantidad de valores que las compongan y sus tipos:\n\n* El tipo de `(2, 4)` es `(Num a , Num b) => (a, b)`.\n* El de `(\"Hector\", 24, 75)` es `Num a , Num b => (String, a, b)`.\n\nDos funciones conocidas que tenemos para operar con tuplas son `fst` y `snd`, que devuelven el primer elemento y el segundo respectivamente. Pero ojo, estas funciones sirven _solo_ para las tuplas de 2 valores.\n\nPor ejemplo, si queremos saber la suma de un par ordenado:\n\n```\nsumaDeParOrdenado parOrdenado = fst parOrdenado + snd parOrdenado\n```\n\n> Definí la función `distanciaAlOrigen` que recibe un par ordenado y devuelve la distancia al origen, utilizá las funciones `fst` y `snd`.\n> \n",
+      "test": "describe \"\" $ do\n  it \"distanciaAlOrigen (0,0) es 0\" $ do\n    distanciaAlOrigen (0,0) `shouldBe` 0\n\n  it \"distanciaAlOrigen (3,4) es 5\" $ do\n    distanciaAlOrigen (3,4) `shouldBe` 5\n\n  it \"distanciaAlOrigen (0,4) es 4\" $ do\n    distanciaAlOrigen (0,4) `shouldBe` 4",
+      "default_content": "",
+      "layout": "input_right",
+      "hint": "* La fórmula de la distancia al origen es la raíz cuadrada de (x al cuadrado + y al cuadrado) \n* Algunas funciones útiles: \n    * `sqrt`-> raíz cuadrada\n    * `(^)` -> operador exponenciación.",
+      "corollary": "¡Qué aburrido! \n\n¿Tengo que usar siempre las funciones `fst` y `snd` para acceder a los valores dentro de la tupla?, ¿y si la tupla es de más de 2 elementos, cómo accedo a ellos?.\n\n¡Todas estas respuestas y muchas más serán respondidas en el próximo ejercicio!",
+      "extra_visible": false,
+      "expectations": [
+        {
+          "binding": "distanciaAlOrigen",
+          "inspection": "HasUsage:snd"
+        },
+        {
+          "binding": "distanciaAlOrigen",
+          "inspection": "HasUsage:fst"
+        }
+      ]
+    },
+    {
+      "name": "Pattern Matching con Tuplas",
+      "type": "problem",
+      "description": "¿Te acordás que hace un par de ejercicios te dijimos que ibamos a ver otros patrones aplicables a valores compuestos? ¡Llegó ese momento!\n\nLas tuplas tienen su propio patrón con el cual además podemos acceder a los elementos que lo componen: podemos **deconstruir** la tupla. Por ejemplo:\n\n```haskell\nsumaDeParOrdenado (x,y) = x + y\n```\n\nEl patrón nos indica en este caso que el parámetro es una tupla de 2 valores, ¡Así de fácil!.\n\nA este patrón además lo podemos combinar con los que vimos antes, por ejemplo:\n\n* `(4,_)`\n* `(\"Hector\",a,b)`\n* `(_,True,_)`\n* `((a,b,_),_)`\n* etc.\n\n\n> Sabiendo ésto, definí la función `poderSoldado` que recibe una tupla que modela a un soldado, compuesta por su nombre, fuerza y la destreza del soldado.\n> \n> Su poder se calcula como la fuerza por la destreza.",
+      "test": "describe \"\" $ do\n  it \"poderSoldado (\\\"Ryan\\\" ,12, 3) es 36\" $ do\n    poderSoldado (\"Ryan\" ,12, 3) `shouldBe` 36\n\n  it \"poderSoldado (\\\"Silvester\\\" ,50 ,1) es 50\" $ do\n    poderSoldado (\"Silvester\" ,50 ,1) `shouldBe` 50\n\n  it \"poderSoldado (\\\"Mambru\\\" ,2 ,3) es 6\" $ do\n    poderSoldado (\"Mambru\" ,2 ,3) `shouldBe` 6\n",
+      "default_content": "",
+      "layout": "input_right",
+      "corollary": "El patrón `(x,y)` no cumple para una tupla que no sea de 2 elementos, pero ¿que tipo de error tendríamos si quisieramos evaluar una función que espera una tupla de dos elementos y le paso una de 3? \n\n```haskell\nム fst (1,2,3)\n```\n\n**¡Un error de tipos!**, ya que la cantidad de valores que tiene la tupla influye en el tipo de la función.\n\nEn cambio si evaluamos la función con un valor, que cumpliendo con el tipo de la función no cumple con ningún patrón especificado:\n\n\n```haskell\nfoo (1,_) = 2\n```\n\ny la evaluamos: \n\n```haskell\nム foo (2,2)\n```\n\nel error es un viejo conocido:\n\n`*** Exception: foo.hs: Non-exhaustive patterns in function foo`\n",
+      "extra_visible": false,
+      "expectations": [
+        {
+          "binding": "poderSoldado",
+          "inspection": "HasBinding"
+        },
+        {
+          "binding": "poderSoldado",
+          "inspection": "HasAnonymousVariable"
+        }
+      ]
+    },
+    {
+      "name": "Gran poder, gran responsalibidad",
+      "type": "playground",
+      "description": "Ahora que aprendimos cómo deconstruir una tupla vamos a querer, como siempre, utilizarlo en todos lados, **pero eso no siempre es conveniente**.\n\nEl chiste de la tupla es que no voy a querer siempre tratar los valores que la componen por separado, sino no tendría sentido agruparlos.\n\nPara dar un ejemplo aprovechemos la tupla que habíamos creado para representar un soldado en el ejercicio anterior. Ahora queremos una función `soldadoLeGanaA/2` que recibe dos tuplas de este tipo, o mejor dicho dos soldados, y devuelve si el primero tiene mayor poder que el segundo:\n\n```haskell\nsoldadoLeGanaA ganador perdedor = poderSoldado ganador > poderSoldado perdedor\n```\n\nComo vemos a la función `soldadoLeGanaA/2` no le interesa deconstruir o saber cómo está compuesta la tupla del soldado, sino que usa al soldado como una [abstracción](http://wiki.uqbar.org/wiki/articles/abstraccion.html), y es la función `poderSoldado/1` la que sí utilizará los valores que contiene para poder calcular el poder.\n\nProbá esta función pasando dos soldados de tipo (String, Int, Int).",
+      "test": "",
+      "default_content": "",
+      "layout": "input_bottom",
+      "extra": "soldadoLeGanaA ganador perdedor = poderSoldado ganador > poderSoldado perdedor\n\npoderSoldado (_, fuerza, destreza) = fuerza * destreza",
+      "corollary": "Tengamos en cuenta que en el ejemplo anterior, el día de mañana si cambiamos nuestro sistema y agregamos un valor más a la tupla (por ejemplo la salud del soldado) no vamos a necesitar cambiar aquellas funciones que como `soldadoLeGanaA\\2` no trabajan con sus valores internos, sino solo con aquellas que sí deconstruyen a la tupla como `poderSoldado\\1`.",
+      "extra_visible": false,
+      "expectations": []
+    }
+  ]
+}

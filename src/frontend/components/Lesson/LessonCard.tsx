@@ -1,21 +1,19 @@
 import { Link } from "react-router-dom";
 import { ExercisesList } from "../../ExercisesList";
 import { Heading3 } from "../Title";
-import { useProgress } from "../../contexts/ProgressContext";
+import { Lesson } from "../types/Lesson";
 
 type LessonCard = {
-  lesson: any; //TODO tipar lesson:)
+  lesson: Lesson;
   id: number;
   chapterId: number;
 };
 
 export const LessonCard = ({ lesson, id, chapterId }: LessonCard) => {
-  const { bookProgress } = useProgress();
-
   return (
-    <div key={lesson.id} className="mb-8">
+    <div key={id} className="mb-8">
       <Heading3>
-        {id}.{" "}
+        {id + 1}.{" "}
         <Link
           to={`/chapters/${chapterId}/lessons/${id}`}
           className="hover:underline"
@@ -24,12 +22,7 @@ export const LessonCard = ({ lesson, id, chapterId }: LessonCard) => {
         </Link>
       </Heading3>
 
-      <ExercisesList
-        chapterId={chapterId}
-        lessonId={id}
-        exercises={lesson.exercises}
-        bookProgress={bookProgress}
-      />
+      <ExercisesList lesson={lesson} />
     </div>
   );
 };

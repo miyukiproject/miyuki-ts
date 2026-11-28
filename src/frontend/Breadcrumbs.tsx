@@ -1,18 +1,14 @@
 import { Link, useParams } from "react-router-dom";
-import { Book, Chapter } from "./components/Book/Book.data";
+import { useContent } from "./contexts/ContentContext";
 
-export type BreadcrumbsProps = {
-  book: Book,
-  chapter?: Chapter,
-  lesson?: { id: number, name: string },
-  exercise?: { id: number, name: string }
-}
-
-export function Breadcrumbs({ book, chapter, lesson, exercise }: BreadcrumbsProps) {
-  const { lessonId, exerciseId } = useParams();
-
-  const chapterIndex = book.chapters.findIndex((c) => c.id === chapter?.id);
-  const chapterRelativeId = chapterIndex !== -1 ? chapterIndex + 1 : chapter?.id;
+export function Breadcrumbs() {
+  const { chapterId, lessonId, exerciseId } = useParams();
+  const { getBook, getChapter, getLesson, getExercise } = useContent();
+  const book = getBook()
+  if (!book) return;
+  const chapter = getChapter(chapterId);
+  const lesson = getLesson(lessonId, chapterId);
+  const exercise = getExercise(exerciseId, chapterId, lessonId);
 
   return (
     <nav className="text-gray-600 mb-4 flex items-center gap-2">
@@ -24,8 +20,8 @@ export function Breadcrumbs({ book, chapter, lesson, exercise }: BreadcrumbsProp
       {chapter && (
         <>
           <span>/</span>
-          <Link to={`/chapters/${chapter.id}`} className="hover:underline">
-            {chapterRelativeId}. {chapter.name}
+          <Link to={`/chapters/${chapterId}`} className="hover:underline">
+            {Number(chapterId) + 1}. {chapter.name}
           </Link>
         </>
       )}
@@ -33,8 +29,11 @@ export function Breadcrumbs({ book, chapter, lesson, exercise }: BreadcrumbsProp
       {lesson && (
         <>
           <span>/</span>
-          <Link to={`/chapters/${chapter?.id}/lessons/${lessonId || lesson.id}`} className="hover:underline">
-            {lessonId || lesson.id}. {lesson.name}
+          <Link
+            to={`/chapters/${chapterId}/lessons/${lessonId}`}
+            className="hover:underline"
+          >
+            {Number(lessonId) + 1}. {lesson.name}
           </Link>
         </>
       )}
@@ -42,11 +41,14 @@ export function Breadcrumbs({ book, chapter, lesson, exercise }: BreadcrumbsProp
       {exercise && (
         <>
           <span>/</span>
-          <Link to={`/chapters/${chapter?.id}/lessons/${lessonId || lesson?.id}/exercises/${exerciseId || exercise.id}`} className="hover:underline">
-            {exerciseId || exercise.id}. {exercise.name}
+          <Link
+            to={`/chapters/${chapterId}/lessons/${lessonId}/exercises/${exerciseId}`}
+            className="hover:underline"
+          >
+            {Number(exerciseId) + 1}. {exercise.name}
           </Link>
         </>
       )}
     </nav>
-  )
+  );
 }

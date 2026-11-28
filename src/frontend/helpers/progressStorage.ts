@@ -2,7 +2,7 @@ import { ProgressState } from "../model/progress";
 import { hasElectronBridge, invokeElectron } from "./electron";
 
 export type ProgressScope = {
-  bookId: number;
+  bookId: string;
   chapterId: number;
   lessonId: number;
   exerciseId: number;
@@ -21,7 +21,7 @@ export type StoredExerciseProgress = {
 };
 
 export type StoredBookProgress = {
-  book_id: number;
+  book_id: string;
   chapters: Array<{
     chapter_id: number;
     lessons: Array<{
@@ -67,7 +67,7 @@ export const onProgressInfoUpdated = (handler: (info: ProgressInfo) => void) => 
 export const loadExerciseProgress = (scope: ProgressScope) =>
   invokeElectron<StoredExerciseProgress | null>("progress:load-exercise", scope);
 
-export const loadBookProgress = (bookId: number) =>
+export const loadBookProgress = (bookId: string) =>
   invokeElectron<StoredBookProgress | null>("progress:load-book", bookId);
 
 export const saveExerciseProgress = (

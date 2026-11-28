@@ -1,20 +1,21 @@
 import { Heading2 } from "../Title"
 import { useTranslation } from "react-i18next"
 import { LessonCard } from "./LessonCard"
+import { useContent } from "../../contexts/ContentContext"
+import { useParams } from "react-router-dom"
 
-type LessonsListProps = {
-    chapterId: number
-    lessons: any[]
-}
-
-export const LessonsList = ({ chapterId, lessons }: LessonsListProps) => {
+export const LessonsList = () => {
     const { t } = useTranslation();
+    const {getChapter} = useContent()
+    const { chapterId } = useParams()
+    const chapter = getChapter(chapterId)
+    if(!chapter) return
 
     return <section>
         <Heading2>{t("lessons")}</Heading2>
 
-        {lessons.map((lesson, index) => (
-            <LessonCard key={index} chapterId={chapterId} lesson={lesson} id={index + 1}/>
+        {chapter?.lessons.map((lesson, index) => (
+            <LessonCard key={index} chapterId={Number(chapterId)} lesson={lesson} id={index}/>
         ))}
     </section>
 }

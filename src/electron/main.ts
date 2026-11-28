@@ -1,4 +1,4 @@
-import { app, BrowserWindow, ipcMain, Menu, shell } from "electron";
+import { app, BrowserWindow, ipcMain, Menu } from "electron";
 import { join } from "path";
 import { createMenuTemplate } from "./menu";
 import {
@@ -11,6 +11,7 @@ import {
   saveExerciseProgress,
   saveProgressFilePath,
 } from "./progress";
+import { loadBooks } from "./content";
 
 const isDev = process.env.DEV != undefined;
 const isPreview = process.env.PREVIEW != undefined;
@@ -26,6 +27,7 @@ ipcMain.handle("progress:load-exercise", (_event, scope) => loadExerciseProgress
 ipcMain.handle("progress:save-exercise", (_event, scope, solution, state) =>
   saveExerciseProgress(scope, solution, state),
 );
+ipcMain.handle("content:load-books", () => loadBooks());
 
 app.whenReady().then(() => {
   mainWindow = new BrowserWindow({
@@ -91,4 +93,4 @@ app.on('window-all-closed', () => {
 });
 
 
-export const mainURL = () => app.isPackaged ? `file://${join(__dirname, "../dist/index.html")}` : "http://localhost:5173/"
+export const mainURL = () => app.isPackaged ? `file://${join(__dirname, "../index.html")}` : "http://localhost:5173/"
